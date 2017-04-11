@@ -1,0 +1,369 @@
+Cloud testing 
+	is the process of testing the performance, 
+	scalability and reliability of Web applications
+	in a cloud computing environment
+	
+	Risks
+			The initial setup cost for migrating testing to cloud 
+				is very high as it involves modifying some of the test cases to suit cloud environment
+			
+			The test results may not be accurate due 
+				to varying performance of service providers’ network and internet	
+	Solution
+	
+		1.1)Functional Testing		
+			test design technique
+				https://msdn.microsoft.com/en-us/library/cc514239.aspx
+
+				Step 1) TEST ANALYST
+
+				Convergence of Concepts
+					 Use case testing
+						Testing a use case involves testing the main flow as specified in the steps in the description
+						Alternative flow Depending on the associated risks it may also include testing the variants and exceptions.
+								 Cause and effect analyzing
+								 Supply with valid and invalid equivalence classes (both for input
+								and output) or Classification Tree Method (for complex domains)	
+								 Always use boundary value analysis (input and output)							
+								 Round up using error guessing (experienced base testing)
+								 Add sufficient test cases using white-box techniques if completion
+								criteria has not yet been reached (providing it is possible)
+								=> refenrece TST-010- Test Design Basics (E) (Modern Experience)
+								the number of testcase is determined by critical usage and frequency usage of usecase.
+								the prioprity of testcase of every usecase is determined by critical usage and frequency usage of that scenarios.
+								=> http://istqbexamcertification.com/what-is-use-case-testing-in-software-testing/							
+					
+				Step 2) TEST DESIGN PATTERN
+				Using below pattern
+					
+				CRUD Pattern
+					Identify a record or field upon which to operate (based on input name and parameter info).
+					Generate randomized item from equivalence classes.
+					Verify nonexistence.
+					Add item.
+					Read and verify existence of identical unchanged data.
+					Modify and verify matching modified data.
+					Delete and verify removal of item.
+				Data-Type Validation Pattern
+					Identify item with type characteristics (for example, a data field) at an abstract level; this should not be limited to simple data types, but should include common business data types (for example, telephone number, address, ZIP code, customer, Social Security number, calendar date, and so on).
+					Enumerate the generic business rules that are associated with the type.
+					Define equivalence partitions and boundaries for the values for each business rule.
+					Select test-case values from each equivalence class.
+					Input Boundary Partition Pattern
+					Enumerate and select an input item.
+					Select a "valid" equivalence partition.
+					Apply a lookup or random generation of a value within that partition, and use it for test.
+				Stress-Axis Pattern
+					Identify a system response to verify.
+					Identify a stress axis (for example, number of items, size of items, frequency of request, concurrency of requests, complexity of data structures, and dimensionality of input).
+					Identify a starting level of stress.
+					Verify and measure system response.
+					Increase stress, and repeat cycle until system response fails.
+					Switch to another stress axis.
+					Increase the level of that axis until failure.
+					Additionally, add concurrent stress axes.
+					Increase the number of concurrent axes until failure.
+				Heuristic of Error-Mode Detection Pattern
+					Enumerate past human-error modes.
+					Select a mode that has observed recurrence.
+					Identify a scope in which the failure mode might apply, and routinely test for that failure until you are convinced that it is not manifested.
+				File Test Pattern
+					Identify and define files and file semantics to be evaluated.
+					Enumerate failure modes for files.
+					Identify system response for each failure mode to verify (create an Oracle, list).
+					Select each failure mode, and apply it in turn to the designated file.
+					Verify response.
+				Generic Window UI Operations
+					Open/Close/Maximize/Minimize.
+					Active/Inactive.
+					Validate modality.
+					Validate proper display and behavior when on top or behind.
+					Expand/Resize.
+					Move.			
+				service
+					https://msdn.microsoft.com/en-us/library/hh323698(v=vs.100).aspx
+					Data Setup and Tear Down
+						Do Not Depend on Your Data Being There. You should also clean up any test data that your test creates, or the database quickly becomes polluted.	
+					String Tests
+						String tests verify complex business scenarios that require you to string multiple operation calls together to verify the piece of business functionality. One example of a string test might be: CreateCustomer => AddItemToBasket => PurchaseCart. These tests typically model a user interface workflow, and its interactions with services. 
+					Detecting Service Configuration Errors
+						Create one test for each service to validate that the service, along with its dependencies, is functioning. One way to do this is to create a service operation named IsServiceHealthy
+					New Up the Service
+						Stop all and start 1
+					Create Only the Integration Tests You Need
+					Do Not Depend on Your Data Being There	
+				
+	2)Non-functional Testing
+		2.1)Testing for Reliability
+			Objective: Testing for reliability is about exercising an application so that failures are discovered and removed before the system is deployed
+				
+			How to do:
+				Use Component Stress Testing
+					Stress testing is about simulating large workloads to see how the application performs under peak usage conditions
+					With component stress testing you isolate the constituent components and services, figure out what navigational, functional, and interface methods they expose, and create a test front end that calls those methods. For those methods that go to a database server or some other component, you create a back end that provides dummy data in a format it expects. The test apparatus inserts dummy data over and over while observing the results.	
+					The idea here is to stress each component in isolation far beyond what the normal application would experience. For example, use a 1 – 10,000,000 loop just as fast as possible and see if there are discoverable problems. Testing each DLL by itself helps identify gross failures with the component.
+
+				Use Integration Stress Testing
+					After stressing each individual component, you should stress the entire application with all of its components and supporting services. Integration stress testing is largely concerned about interactions with other services, processes, and data structures — from both internal components and other external application services.
+					Integration testing starts with just basic functional testing. You need to know the coded pathways and user scenarios, understand what the users are trying to do, and identify all the ways the user goes through your application.
+					Test scripts should exercise the application according to expected usage. For example, if your application displays a Web page where 99% of the customers will simply search the site and only 1% will actually buy, it makes sense to provide test scripts that stress the search and miscellaneous browse functions. Of course, the shopping cart should be tested too, but expected usage suggests that searching should comprise the majority of test cases
+					Always extend the time of testing as much as your schedule and budget can allow. Instead of testing for a few days or a week, stretch the testing throughout a month, or through a quarterly cycle, or through a year-end cycle, and see how the application functions over a longer period of time.
+
+				Use Real-World Testing
+					Software that is reliable in isolation in a protected test environment may not be reliable in real-world deployment. While isolated testing is useful in the early reliability testing process, a real-world test environment ensures that concurrent applications do not interfere with each other. Such testing often discovers unexpected failure-causing interactions with other applications.
+					You need to ensure that the new application can run in the server space, in the final configuration, with the full experience of the expected customer event profile. The test plan should include running the new application in the final target environment or as close to the target environment as possible. This can usually be done with a partial replication or careful sharing of the final environment
+
+				Use Random Destruction Testing					
+					One of the easiest ways to test for reliability is by using random input. This type of testing endeavors to crash or hang the application by providing spurious, non-logical input. The input can be keyboard or mouse events, program message streams, Web pages, data caches, or any other input condition that can be forced into the application. You should use random destruction testing to test important error paths and expose bugs in your software. Such testing improves code quality by forcing failures so you can observe return error handling
+					
+				
+		2.2) Testing for performance
+					For example, test the application to determine how it performs when many clients are accessing it simultaneously. A multi-threaded test application can simulate multiple clients in a reproducible manner; each thread represents one client. If the application accesses a database, the database should contain a realistic number of records, and the test should use random (but valid) values for data entry. If the test database is too small, the effects of caching in the database server will yield unrealistic test results. The results might also be unrealistic if data is entered or accessed in unrealistic ways. For example, it is unlikely that new data would be created in alphabetical order on the primary key.					
+					Step 1)Analyze
+						An operational profile is a description of:
+							 How many
+							 Of which user groups
+							 Will use what parts of the system
+							 When
+							 How much and/or how often
+							
+						What should calculate
+							- Time behavior: Attributes of software that relate to response and processing times and on throughput rates in performing its function.  metrics define a set of measurements that might be useful for predicting how the computer will respond (timing-wise) during operation. Remember that these are internal metrics, so the metric may be calculated or simulated.
+														-response time
+																A measure of the estimated time to perform a given task. This measurement estimates the time it will take for a specific action to complete based on the efficiency of the operating system and the application of the system calls. Any of the following might be estimated: 
+																			■ All (or parts) of design specifications 
+																			■ Complete transaction path 
+																			■ Complete modules or parts of the software product 
+																			■ Complete system during test phase
+																Clearly, a shorter time is better. The inputs to this measurement are the known characteristics of the operating system added to the estimated time in system calls. 			
+														-throughput time
+																A measure of the estimated number of tasks that can be performed over a unit of time. This is measured by evaluating the efficiency of the resources of the system that will be handling the calls as well as the known characteristics of the operating system. The greater this number, the better. 
+														-turnaround time
+																A measure of the estimated time to complete a group of related tasks performing a specific job. As in the other time-related metrics, we need to estimate the operating system calls that will be made and the application system calls involved. The shorter the time, the better. The same entities listed for response time can all be estimated for this metric
+							- Resource behavior: Attributes of software that relate to the amount of resources used and the duration of such use in performing its function. 
+									-i/o utilization
+											A measure of the estimated I/O utilization to complete a specified task. The value of this metric is the number of buffers that are expected to be required (calculated or simulated). The smaller this value is, the better. Note that each task will have its own value for this metric. 
+									-i/o utilization message density
+											A measure of the number of messages relating to I/O utilization in the lines of code responsible for making system calls. To calculate this value, count the number of error messages pertaining to I/O failure and warnings and compare that to the estimated number of lines of code involved in the system calls using the formula X = A / B where A is the number of I/O-related error messages and B is the number of lines of code directly related to system calls. The greater this size, the better. 
+									-memory utilization
+											A measure of the estimated memory size that the software system will occupy to complete a specified task. This is a straightforward estimation of the number of bytes; each different task should be estimated. As expected, the smaller this estimated footprint, the better.
+									-memory utilization message density
+											 A measure of the number of error messages relating to memory usage in the lines of code responsible for making the system calls that are to be used. To calculate this metric, count the number of error messages pertaining to memory failure and warnings and compare that to the number of lines of code responsible for the system calls using the formula X = A / B where A is the number of memory-related error and warning messages and B is the number of lines of code directly related to the system calls. The greater this ratio, the better. 
+									-transmission utilization
+											A measure of the amount of transmission resources that will likely be needed based on an estimate of the transmission volume for performing tasks. This metric is calculated by estimating the number of bits that will be transmitted by system calls and dividing that by the time needed to perform those calls. As always, because this is an internal value, these numbers must all be either calculated or simulated. And, finally, ISO 9126-3 defines efficiency compliance as a measure of how compliant the system is estimated to be against applicable regulations, standards, and conventions. To calculate this, we use the formula X = A / B where A is the number of items related to efficiency compliance that are judged—in reviews—as being correctly implemented and B is the total number of compliance items. The closer this value is to one, the more compliant it is. 					
+					
+					Step 2) Env
+						After defining performance goals and developing performance tests, run the tests once to establish a baseline. The more closely the certification environment resembles the production environment, the greater the likelihood that the application will perform acceptably after deployment. Therefore, it is important to have a realistic certification environment at the outset.
+						
+					Step 3) PERFORMANCE TEST DESIGN PATTERN
+						Stress-Axis Pattern
+							Identify a system response to verify.
+							Identify a stress axis (for example, number of items, size of items, frequency of request, concurrency of requests, complexity of data structures, and dimensionality of input).
+							Identify a starting level of stress.
+							Verify and measure system response.
+							Increase stress, and repeat cycle until system response fails.
+							Switch to another stress axis.
+							Increase the level of that axis until failure.
+							Additionally, add concurrent stress axes.
+							Increase the number of concurrent axes until failure.		
+			
+					Step4) Stress Testing
+						Stress testing, which is a specialized form of performance testing, is similar to destructive testing in other fields of engineering. The goal of stress testing is to crash the application by increasing the processing load past performance degradation until the application begins to fail due to saturation of resources or the occurrence of errors
+			
+		2.3) Testing for scalability
+				These tests involve stressing the system to look at issues such as maximum throughput, maximum number of users.
+				http://www.it-checklists.com/Scalability_Requirements.html
+					If I add a 2nd CPU (or even more) into the server or purchase a server with more CPU's
+						can the application utilize the additional CPU's?
+						will my single long running report or batch job utilize more than one CPU and finish in less time?
+					If I purchase a 2nd server 
+						Is the application designed for multi-server deployment?
+						Would using an external workload balancer distributing requests to 2 servers end up in duplicate customer-ID's ?			
+
+					
+		2.4) Testing for Availability
+			Objective: Verify that software is capable of performing a failure-free operation for a specified period of time in a specified environment
+			How to do:
+						Monitor MTBF (mean time between failures) is a measure of how reliable a hardware product or component is. For most components, the measure is typically in thousands or even tens of thousands of hours between failures. For example, a hard disk drive may have a mean time between failures of 300,000 hours. A desired MTBF can be used as a quantifiable objective when designing a new product. The MTBF figure can be developed as the result of intensive testing, based on actual product experience, or predicted by analyzing known factors. The manufacturer may provide it as an index of a product's or component's reliability and, in some cases, to give customers an idea of how much service to plan for.
+							Most sources define this term to mean average time between failures .
+								A small time interval between successive failures tells us that the software system is failing frequently, and hence the reliability level is too low
+								At the beginning of system-level testing, usually a large number of failures are observed with small time intervals between successive failures. As system testing continues and faults are actually ﬁxed, the time interval between successive failures increases, thereby giving an evidence that the reliability of the product is increasing. By monitoring the time interval between successive failures, one gets an idea about the reliability of the software system.
+						
+								The formula for calculating the MTBF is: MTBF = T/R.
+									T = total time R = number of failures		
+								Example:
+								Suppose it is desired to estimate the failure rate of a certain component. A test can be performed to estimate its failure rate. Ten identical components are each tested until they either fail or reach 1000 hours, at which time the test is terminated for that component. (The level of statistical confidence is not considered in this example.) The results are as follows:
+								Estimated failure rate is
+										6  failures  /  7502  hours     = 0.0007998  failures / hour   = 799.8 × 10 − 6    failures / hour
+										or 799.8 failures for every million hours of operation.
+										
+			https://msdn.microsoft.com/en-us/library/aa292184(v=vs.71).aspx								
+				Test the Change Control Process
+					test and validate all of configuration process
+					
+				Test Catastrophic Failure
+					to create outages of a catastrophic nature and test the recovery process (and proof of a backup strategy that works)
+						Example1: pull the building's power plug at midnight and see how long it takes to recover
+				
+				Test the Failover Technologies
+					Objective: The designed ability of a server, network or other computer system to switch over automatically to a redundant or standby system in order to avoid loss of access in the event of a failure of the primary system.
+					How to do:
+					include both servers and RAID disks (redundant array of independent disks) is a data storage virtualization technology that combines multiple physical disk drive components into a single logical unit for the purposes of data redundancy, performance improvement, or both.
+						Example1: pick a favorite piece of hardware, say a disk controller or drive, and loosen the card or pull the connection. Then watch and measure the recovery team as they locate and replace the failed hardware	
+						Example2: As another test idea, let the application run for a few hours, put a few dozen users on the system making client requests, and then pull the power plug on a front-end server and a back-end data store. Watch as the clustering failover technology restarts the failed application service on another server. The application should not only stay online, but every user process should be completed correctly. Again, observe and measure the recovery team as it identifies and replaces the server hardware.
+				
+				Test the Recovery
+					This test involves forcing the system to fail in a variety of ways to ensure that: 
+						The system recovers from faults and resumes processing within a pre-defined period of time. 						
+						Data recovery and restart are correct in case of auto-recovery. If recovery requires human intervention, then the mean time to repair the database is within pre-defined acceptable limits.													
+						3.1.1.6 Recovery from Shutdown  
+								Ensure the program recovers from an abrupt shutdown. 
+								For example, close the program using the terminate or kill command (in Windows, use the task manager to end the process), 
+								then see if the program can be restarted. Ensure that the program recovers to the previous state when restarted, 
+								if this is supposed to occur. 
+								
+
+				Test the Monitoring Technology		
+					using the intended monitoring reports and make sure that you plainly see resource consumption data and — especially — all of the test outages
+				
+				Test for Resource Conflicts
+					Applications often run slowly because of competition for resources such as CPUs, memory, disk I/O, and network bandwidth. When an application service must wait for hardware to become available in order to complete the task, or when several background events are occurring simultaneously, your application may run slowly. This affects perceived availability in this way: a slow application is technically "available," but who wants to wait for it? It might as well have failed.
+					Testing for resource conflicts should be conducted in a full, production-like target environment where transient workloads cause multiple applications to compete for resource allocation.
+						Example1: Availability engineering requires in-depth consideration of an application's interactions with other system processes		
+
+
+				Test the fault-tolerant
+					This test involves forcing the system to fail in a variety of ways to ensure that: system returns to a safe condition in the event of a failure or malfunction
+						The system is fault-tolerant, which means that processing faults do not halt the overall functioning of the system.
+						
+						invalid API-requests
+							[ROB.1] The listener shall not terminate in case of invalid API-requests; the listener shall reject those.
+							Threat: The listener terminates in case of an invalid API-request. 
+							Design Pattern: Strong input validation 
+							Testing this requirement: Call API with wrong number of parameters, with wrong data types, with values exceeding the allowed range, with special characters e.g. white spaces, control-sequences, characters beyond standard ASCII-range, … 
+							
+						flood of requests	 
+							[ROB.2] The listener shall be resistant against unexpected flood of requests (which could be a real unexpected load-peak, the result of errors in the calling application resulting in infinite number of retries, or an intentional attack).
+							Threat: The listener terminates or stalls under an unexpected flood of requests. 
+							Design Pattern: Ability to count and limit the number of requests or open sessions accepted per source (server, IP-number), username. Return a defined error message. 
+							Testing: Submit more requests then the API can handle. 
+							Comment:The calling application needs to treat this error message accordingly! 
+							
+						flood of new application processes	 
+							[ROB.3] The listener shall never spawn that many application processes such that the server hits a maximum process limit or runs out of memory, or the dedicated database sessions created by the application processes causes the database to exceed the maximum session limit.
+							Threat: The server crashes or stalls when reaching the process- or memory limit. 
+							Design Pattern: Listener needs to be capable of keeping track of spawned and terminated application processes, and limiting those to a configurable limit. 
+							Testing: Cause a load-situation that listener will spawn maximum number of application processes, and verify if after further increase listener rejects new requests. 
+							Comment: The calling application needs to be also robust against termination in case that listener rejects API-requests! 
+						
+						Unable connect to the database								
+							[ROB.4] In case that the application process cannot connect to the database (e.g. database exceeded the session limit, or the account has been locked), the application process shall not mutate to a zombie process but terminate with an error message.
+							Threat: Server crashes due to too many zombie-processes 
+							Design Pattern: Implement exception handling 
+							Monitoring: Monitor for existence of zombie processes, create warn- and alarm notification on defined thresholds. 
+							
+						flood of database connections	 
+							[ROB.5] The database shall be protected from reaching the session limit caused by unexpected number of database connections, e.g. from application processes or interfaces opening a new database connection per request without closing / log out previous database session.
+							Threat: The database reaches the session limit and rejects new sessions resulting in a partial unavailability of service. 
+							Design Pattern: Use either “only one database session per application process instance” or use connection / session pooling. 
+							Testing this requirement:Verify that the number of database sessions does not increase beyond the required and designed level. 
+							Monitoring: monitor number of database sessions and warn / alert when reaching warning and alarm threshold. 
+							Last line of defence: Locking database account of that interface, user or application module causing too many database sessions. 
+							Pre-Requisite: using different user accounts for each interface and application module.				
+							
+						testing on Out of Sample data
+							• implement at least one valid value 
+							• implement at least one of each type of invalid value 
+							• implement boundary values 
+									
+						3.1.1 General Test
+							3.1.1.5 Multiple Instances  
+									Check to see if multiple instances of an application can be run simultaneously. 
+									If running multiple instances is not allowed, ensure that it cannot happen. 
+									Check to see what happens when you try to start an application that is already running. 
+									If it is allowed, ensure that all instances work properly. 
+									The open window may need to be moved on the display to see if another instance window has opened behind it. 	
+							
+							3.1.1.7 System Resource Usage  
+									Check to see if there are problems with system resource usage. 
+									This includes top-level checks for memory leakage and for usage of items such as handles, threads, and graphical device interface (GDI) objects. 
+									This testing includes going to a known state of the application and using the Window’s task manager or UNIX ps -aux or ps -ef 
+									to view the properties of the process or processes in question, and then noting the parameters of interest. 
+									After running the application for a period of time, return to the same base state and recheck the parameters. A large increase in any of these parameters may indicate a problem area. These top-level tests will not definitively expose a problem, but they may indicate areas that need further investigation. 	
+							3.1.1.8 Time Synchronization  
+									If the application depends on a synchronized time source, 
+									ensure that disruption and/or corruption of the time signal is appropriately handled. 
+									You should set the time source to an abnormal time, turn the time source off, 
+									induce a jump in the time (forward and/or backward), or disconnect the time source from the application platform. 
+									Ensure the error is caught and properly handled.
+						3.1.2 Graphical User Interface Tests
+								3.1.2.1 Invalid Input  
+									These tests try to ensure that invalid user inputs are not accepted. 
+									In most cases, it would be extremely difficult to test every instance of user input, 
+									so select some representative inputs from different screens or different sections of the program and test some invalid inputs. 
+									It may take some effort to determine what the valid ranges are for some inputs. 
+									Both valid and invalid input information should be captured during requirements analysis and decomposition 
+									to support requirements-based verification testing. Take note of the response to invalid data: 
+									Is it simply accepted, is the data rejected without any warning message, or is a warning displayed? 
+									One condition to look for is incorrect input of time information. S
+									ome programs may “roll over” 80 minutes to an input of 1 hour and 20 minutes
+						3.1.3 Network Tests
+								3.1.3.1 Network Port Unavailable  
+									Verify that the program appropriately detects, handles, and reports when a needed network port is unavailable (i.e., possibly in use by another program or in a close-wait state). Note that sometimes the absence of a resource can actually be caused by a delay in response and not a missing resource. This situation may not be testable unless the program accepts incoming network connections. 
+								3.1.3.2 Lost Network Connection  
+									Unplug the network cable during different phases of operation. These phases can include start-up and during any specific operations that are network dependent. Verify that lost network connections are detected, handled, and appropriately reported. Verify that the connection is properly re-established when the cable is restored, that the re-connection is appropriately reported, and that the application continues execution as appropriate. 
+								3.1.3.3 Loss of Some Network Connections  
+									Verify that the system is able to operate properly in a degraded mode (i.e., when one or more network connections are lost or could not be established so there is only partial connectivity). This test requires the ability to shut down other computers. For this test, you want to ensure that the program operates properly based on the connectivity that is still available. For example, you want to ensure that functions that are no longer available are properly grayed out or are handled appropriately. 
+								3.1.3.4 Program Termination  
+									Verify that network connections are properly terminated when the application terminates normally or abnormally. Terminate the program normally, and ensure that the network connections have been terminated. To ensure that network connections have been terminated, you can open a command prompt. (In Windows, select Run from the Start menu, and type CMD and then netstat.) Next terminate the program abnormally (in Windows, use the Task Manager) and, again, check the network connections. Note: It could take up to 90 minutes for abnormally terminated connections to reset			
+								3.1.3.5 Corrupt Network Data  
+									This is a more invasive test that may not be appropriate in all situations. You can do a simple test using the telnet utility to send random character strings to a known port. A better method of testing uses external tools to input corrupt data. You would need to send malformed messages using User Datagram Protocol (UDP) and/or Transmission Control Protocol (TCP) 
+									and make sure the application properly detects and handles these malformed messages. 
+								3.1.3.6 UDP Tests  
+									If the application uses UDP as a communications protocol, you may want to check to ensure that the application handles lost messages and that it can detect and handle messages from unexpected hosts. You should ask the developer if the data are validated on input. For UDP transmissions, the application should check to determine where the incoming messages originate, and it should reject any messages from unexpected sources. The application also must be able to handle messages arriving out of sequence. To check this, you would need to use a tool to open a simple socket and send a message. You would then check the application to see if the message was accepted, rejected, and/or logged. 
+		
+						3.1.4 Database Tests 
+								If you are testing an application that uses a shared database, you should consider using some or all of the tests in this section. Some tests may not be applicable to specific system implementations, so you may have to gather additional information on the application to decide which tests should be performed. 
+								3.1.4.1 Database Login Failures  
+									Ensure that the database properly handles and reports failures to login to the database. This test will require disabling the database by disabling or unplugging the server or by renaming the database and then trying to access it from the application. Sometimes the absence of a resource can actually be caused by a delay in response and not a missing resource. 
+								3.1.4.2 Lost Database Connection  
+									This test is closely related to network tests in the previous section. In this test, you will verify that the program attempts to reconnect to the database(s) when a connection is lost. If the database is hosted on a separate server, this test can be performed by disconnecting that server from the network. If the application is continuously connected to the database, ensure that an appropriate message is displayed when the database disconnects and another message is displayed when the connection is re-established. Ensure that the application does not hang when attempting database access while the database is down. 
+								3.1.4.3 Database Locking/Updates  
+									Verify that the program or system appropriately locks database records during an update or transaction. This test will require two or more users to access the database simultaneously. Another user should attempt to access a record that is being updated by the first user. Proper locking of the database during updates and transactions is vital for ensuring the integrity of the database. 							
+									The requirements for distributing database updates will vary from system to system. Ensure that the application receives updated database records when they are changed by a different user or another application per the requirements. This test requires two or more users to be accessing the database. 
+								3.1.4.4 Corrupt Database Records  
+									This is more severe test and will not be appropriate in all situations. This test verifies that the program can handle corrupt database records. To perform this test, a dummy database record will need to be created and then modified to produce a record that cannot be properly read by the system (for example, a record that is missing a field). Create the corrupt database record and then use the file containing that record in the application. Ensure that the corrupt record is caught and the appropriate error message is produced. 
+								3.1.4.5 Malformed/Malicious Queries 
+									If the user is allowed to enter ad-hoc queries from a user entry screen, a more advanced robustness test would ensure that the application could handle malformed or malicious queries. If ad-hoc queries aren’t properly checked, a user could possibly access and/or change database records by entering a query in place of a variable. Even if the query is not malicious, a malformed query should not cause the application to hang or crash. 
+								3.1.4.6 Database Transaction Errors  
+									This test, which is closely related to the above test, is performed to see what happens when there are database transaction errors. This test verifies that data transactions are rolled backed and are not partially committed when an error is detected. This test entails disrupting the application as it attempts to save a database record. You will need to modify a database record, start to save that record, and then disrupt the save by disconnecting from the database, killing the application, etc. Restart the program and ensure that the last good version of the database is used and not the one that was being written during the disruption. 
+
+						3.1.5 Disk I/O and Registry Tests 
+								As Whittaker points out [Whittaker 03], “Many testers ignore attacks from the file system interface, assuming that files will not be a source of problems for their application. But files and the file system can cause an application to fail. The inputs from a file system are in every way, shape and form the same as inputs from a human user.” These tests are more invasive than the other tests described in this document, and they may not be appropriate for all robustness testing situations. These tests ensure that files used by the application are handled properly. 
+								3.1.5.1 Temporary Files  
+									Verify that temporary files are deleted or reset when the application is restarted after normal and abnormal program termination. You will need to know if any temporary files are created 								
+									
+						3.1.5.2 Remote File System Errors  
+								This test is done to ensure that the application can handle the situation where a remote file server is unavailable. If the software depends on a remote file server, it must be able to handle the situation when the server is not available and either shut down gracefully, or, if possible, allow remaining functionality to be used. To perform this test, the remote file server would be taken offline, and the results of accessing that server would be observed. 
+								3.1.5.3 Missing Files  
+									This test is done to verify that missing file or “file not found” errors are appropriately reported and handled. To test this area, you will need to rename or remove a file (or files) opened by the application. Ensure that there is an appropriate error message when the application tries to access the file and that the program fails gracefully if this does cause failure. You can also test for errors caused by incorrect file permissions. 
+								3.1.5.4 Corrupt Files  
+									This is an advanced test that will not be done in all situations. This test should be done if the application uses configuration files or registry files. This test will verify that corrupted data and/or configuration files (including the registry, if applicable) are detected and errors are appropriately reported and handled. You will need to go into “regedit” (registry edit) and change the path for one or two of the files. Minimize the regedit window and restart the application. Some applications will automatically correct the registry files, other programs may provide an error message, and others may simply not work.  
+									
+
+
+
+									
+									
+								
+
+								
+
+								
+
+					
+					
+					
+					
+					
+					
