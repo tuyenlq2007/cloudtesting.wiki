@@ -1,0 +1,2523 @@
+
+3) Exeperiment:
+		How to test cloud / mobile test / airplane software / concurrency / microservices/ big data
+		https://social.msdn.microsoft.com/Search/en-US?query=SOFTWARE%20TEST&pgArea=header&emptyWatermark=true&ac=4#refinementChanges=117,109&pageNumber=1&showMore=false
+		wiki	
+4) Exeperiment
+		How to stay in control
+5) Automation
+	fitnesse maven
+	selenese commands: https://www.tutorialspoint.com/selenium/selenium_selenese_commands.htm
+
+----------------------------------
+----------------------------------
+----------------------------------
+-----------------------------------------------------------------------------
+HOW TO TEST
+-----------------------------------------------------------------------------
+Cloud testing 
+	is the process of testing the performance, 
+	scalability and reliability of Web applications
+	in a cloud computing environment
+	
+	A)Risks
+			The initial setup cost for migrating testing to cloud 
+				is very high as it involves modifying some of the test cases to suit cloud environment
+			
+			The test results may not be accurate due 
+				to varying performance of service providers’ network and internet	
+
+	B)Stay In Control		
+		1)Define any Process
+		2)Tranning & task
+			Transfer & Back Transfer
+				Domain knowledge
+				DB Structure knowledge
+				Technical knowledge
+				Test techniques				
+		3)Monitor task hourly
+			What's going on
+			Status meeting
+			Email task and reply email
+			Daily report
+				Hourly report
+		4)Reduce risks
+			Rotate resouces
+		5)Review quality of tasks
+			Expert reviews task	
+		6)Estimation
+			Request leader to estimate
+			team ratio: a 1.5 to 1 Dev to Test ratio.
+		&)High quality resouces
+			80% Builable (nonexpert) & 20% nonbuilable (expert)
+			replace 10% years
+				low performance -> re-training & task -> low prioprity project -> lay off
+			expert review tasks non-expert
+			expert does research
+			expert trains for new freshers
+				training freshers to junior, regular and senior
+		8)QA has ability to deploy on Test Env
+			Strong communication with PM/Dev for TestEnv support
+		9)Strong communication with PM/BA for customer's user stories clarification
+		
+		10)Lesson Learned
+	
+				10.1)TIP-Experiment with Users (Real Users / Live Environment )- Controlled Test Flight:
+					including
+					AB Testing strategy
+					Exposure Control strategy
+						o p1 = internal release
+						o p2 = small external release
+						o p3 = full external release
+						
+				10.2)Challenges in testing Banking domain & their Mitigation 
+					Getting access to production data and replicating it as test data, for testing is challenging
+						Ensure that test data meets regulatory compliances requirements and guidelines	
+						Maintain the data confidentiality by following techniques like data masking, synthetic test data, testing system integration, etc.
+					The biggest challenge in testing banking system is during the migration of the system from the old system to the new system like testing of all the routines, procedures and plans. Also how the data will be fetched, uploaded and transferred to the new system after migration
+						Ensure Data Migration Testing is complete
+						Ensure Regression Test cases are executed on old and new systems, and the results match
+					There may be the cases where requirements are not documented well and may lead to functional gaps in test plan
+					Many non-functional requirements are not fully documented, and testers do not know whether to test it or not
+						The test should participate in the project right from Requirement Analysis phases and should actively review the Business Requirements
+					The most important point is to check whether the said system follows the desired policies and procedures
+						Compliance or Regulatory Policies testing must be done
+					The scope and the timelines increases as banking application are integrated with other application like internet or Mobile banking
+						Ensure Time budget for Integration testing is accounted if your banking application has many external interfaces
+					Verification of financial calculations
+						Developing a macro to automate the test speeds up and completes execution in few seconds can save lots of resource time
+					Scarce resources
+						Testers are cross-trained on applications that are handled by other resource(s)
+					Regression testing priority over new enhancements
+						Automation in 3 env
+					Risk based regression testing
+						prioritizes testing of business functionalities based on risks	
+
+
+				10.3) Test env
+						• Available
+				10.4) Customer do UAT soon and support to test on Shared-env		
+				10.5) Mature of test analyst
+					•	Must strong in business domain	
+					•	Atitude
+					•	Analyst skill
+					•	Recognization skill
+					Process of hire and KT and practice in many real env
+					•	Difficult questions for candidates
+					•	KT requirement and practice Tasks 
+					•	test as double with real tester
+					•	independence
+					•	Review performance
+					•	re-KT
+					•	Move to lower role if lost defect
+					•	Lay off if continue with low performance
+					The following critical success factors are identified:
+					•	An adequate number of skilled test analysts.
+					•	Mature test tools.
+					•	Well-implemented change requirement and problem management. For more information see the Common Change Management and Process.
+					•	Test environments to be ready on time (including test data to be used).
+					•	Test environments have support level agreements.
+					•	Customer operations to support the contractor’s integration testing in a shared environment
+					Requirement management
+						Review tester requirement
+						Escalate unclear requirement to BA, PM, Customer
+					Test design techniques
+						Mockup data - Functional testing
+							Use-case with combined techniques for many inputs
+								-Cause-effect
+								-Eqipvelance class => in/out/on/off
+								-Boudary
+								-Exploratory testing				
+							Ad-hoc by BA, Test designer, Test Leader, PM	
+							Regression high priority than new function
+					Functional testing In Scope matrix and not in scope
+						Exploratory testing on the changes, around the code changes with high prioprity
+						Different code in different business date: CDB / ARCH
+						Same testcase with repeat with many data in same classification data: BlankOppsite
+					User join sooner on UAT and first time production.
+						Get user log for understand user story and high priority function
+					Daily CheckOut run on production: very important
+						such as "smoke" (build verification) tests, regression tests, and mundane tests (tests that include many simple and repetitive steps). Also, automate tests that would be impossible (or prohibitively expensive) to perform manually, such as simulating 1,000 multiple-user accesses
+					The automated testing tool drove the testing effort.
+						Often, when a new tool is used for the first time on a testing program, more time is spent on automating test scripts than on actual testing. Test engineers may be eager to automate elaborate scripts, but may lose sight of the real goal, which is to test the application.
+						Keep in mind that automating test scripts is part of the testing effort, but doesn't replace the testing effort. Not everything can or should be automated. It's important to evaluate which tests lend themselves to automation. For example, only automate tests that are run many times, 
+					Daily status meeting for review resources performance
+						Review tester knowledge about requirement Move if not matching the expected
+						Review status everyday
+					Divide and Rotate resources
+						TestDesign Tester Automation Tester
+						Add resources in short date testing	
+					Test design techniques - Unit testing	
+						TDD
+					Test design techniques - batchSQL
+						SQLquery
+					
+											
+					In Scope matrix and not in scope
+						Function Non-function Related software or component: need to regression test Regression Testing in ATG as comparison with Production
+					Software reliability
+						Defect metric/density fall down by time, by build Meet Expected failures: expected defects/testing effort, expected defects/percentage testcases coverage
+					
+					Work breakdown.
+						•Obtain user stories, requirements, functional design, internal design specifications, or other available/necessary information
+						•Obtain budget and schedule requirements
+						•Determine project-related personnel and their responsibilities, reporting requirements, required standards and processes (such as release processes, change processes, etc.)
+						•Determine project context, relative to the existing quality culture of the product/organization/business, and how it might impact testing scope, approaches, and methods.
+						•Identify the application's higher-risk and more important aspects, set priorities, and determine scope and limitations of tests.
+						•Get info of DA model, tables, batch sql, conditions, loop…Clarifying requirement and batch techniques. Raise problem in ISSUE report
+					Walkthrough Requirement expression
+						For agile projects, which may be more amenable to changing requirements, detailed documented requirements may not be needed. However some type of documented specfications are still important, in the form of user stories or something similar.
+						Use risk analysis, along with discussion with project stakeholders, to determine where testing should be focused. Since it's rarely possible to test every possible aspect of an application, every possible combination of events, every dependency, or everything that could go wrong, risk analysis is appropriate to most software development projects. This requires judgement skills, common sense, and experience. (If warranted, formal methods are also available.) Considerations can include: 
+						•Which functionality is most important to the project's intended purpose?
+						•Which functionality is most visible to the user?
+						•Which functionality has the largest safety impact?
+						•Which functionality has the largest financial impact on users?
+						•Which aspects of the application are most important to the customer?
+						•Which aspects of the application can be tested early in the development cycle?
+						•Which parts of the code are most complex, and thus most subject to errors?
+						•Which parts of the application were developed in rush or panic mode?
+						•Which aspects of similar/related previous projects caused problems?
+						•Which aspects of similar/related previous projects had large maintenance expenses?
+						•Which parts of the requirements and design are unclear or poorly thought out?
+						•What do the developers think are the highest-risk aspects of the application?
+						•What kinds of problems would cause the worst publicity?
+						•What kinds of problems would cause the most customer service complaints?
+						•What kinds of tests could easily cover multiple functionalities?
+						•Which tests will have the best high-risk-coverage to time-required ratio?
+						• Complex: anything disproportionately large, intricate, or convoluted.
+						• New: anything that has no history in the product.
+						• Changed: anything that has been tampered with or "improved".
+						• Upstream Dependency: anything whose failure will cause cascading failure in the rest of the system.
+						• Downstream Dependency: anything that is especially sensitive to failures in the rest of the system.
+						• Critical: anything whose failure could cause substantial damage.
+						• Precise: anything that must meet its requirements exactly.
+						• Popular: anything that will be used a lot.
+						• Strategic: anything that has special importance to your business, such as a feature that sets you apart from the competition.
+						• Third-party: anything used in the product, but developed outside the project.
+						• Distributed: anything spread out in time or space, yet who elements must work together.
+						• Buggy: anything known to have a lot of problems.
+						• Recent failure: anything with a recent history of failure.
+		11)Process improvement
+			https://blogs.msdn.microsoft.com/seliot/2010/04/28/software-testing-cage-match-amazon-com-vs-microsoft/
+				11.1)Increase tested code
+				11.2) QA at Amazon almost never got involved in anything but testing.
+				11.3)Functional-only testing was common at Amazon.com
+				11.4)performance testing was edone by developers
+				11.5)Essentially a form of testing in production (TiP).
+						Also Amazon had better tools and processes for build and deployment which enabled rapid deployment of hot fixes.
+				11.6)Reducing cost through automation (and tools)… this is a real savings.
+				11.7)Cheap Manual testing: Amazon employs overseas teams to bang on the product via the black box interface and find problems before production users do.
+						Hidden test hours.  When people talk about the test to dev ratio at Amazon they often do not count these off shore teams. 
+			
+			
+	C)Solution
+		1.1)Functional Testing		
+			1.1) test design technique
+				https://msdn.microsoft.com/en-us/library/cc514239.aspx
+
+				Step 1) TEST ANALYST
+
+				Convergence of Concepts
+					 Use case testing
+						Testing a use case involves testing the main flow as specified in the steps in the description
+						Alternative flow Depending on the associated risks it may also include testing the variants and exceptions.
+						o The specification is given as a set of use cases
+						o Each use case shall be covered by the test suit							
+								 Start with Cause and effect analyzing: https://inf.mit.bme.hu/sites/default/files/materials/taxonomy/term/445/13/04_Testing.pdf
+								 Supply with valid and invalid equivalence classes (both for input
+								and output) or Classification Tree Method (for complex domains)	
+								 Always use boundary value analysis (input and output)							
+								 Round up using error guessing (experienced base testing)
+								 Add sufficient test cases using white-box techniques if completion
+								criteria has not yet been reached (providing it is possible)
+								=> refenrece TST-010- Test Design Basics (E) (Modern Experience)
+								the number of testcase is determined by critical usage and frequency usage of usecase.
+								the prioprity of testcase of every usecase is determined by critical usage and frequency usage of that scenarios.
+								=> http://istqbexamcertification.com/what-is-use-case-testing-in-software-testing/							
+								
+					=> testing in QA environment for finance application
+						two solution sametimes
+							verify following business domain
+								mockup data: input & expected output
+								macro/data analysis
+							traceback from output results
+								sqlQuery(PL/SQL)
+							
+						
+					=> "testing in production for finance application"
+							developing data analysis application on production
+								verify following business domain					
+									macro/data analysis
+								traceback from output results
+									sqlQuery(PL/SQL)
+					
+				Step 2) TEST DESIGN PATTERN
+				Using below pattern
+					
+				CRUD Pattern
+					Identify a record or field upon which to operate (based on input name and parameter info).
+					Generate randomized item from equivalence classes.
+					Verify nonexistence.
+					Add item.
+					Read and verify existence of identical unchanged data.
+					Modify and verify matching modified data.
+					Delete and verify removal of item.
+				Data-Type Validation Pattern
+					Identify item with type characteristics (for example, a data field) at an abstract level; this should not be limited to simple data types, but should include common business data types (for example, telephone number, address, ZIP code, customer, Social Security number, calendar date, and so on).
+					Enumerate the generic business rules that are associated with the type.
+					Define equivalence partitions and boundaries for the values for each business rule.
+					Select test-case values from each equivalence class.
+					Input Boundary Partition Pattern
+					Enumerate and select an input item.
+					Select a "valid" equivalence partition.
+					Apply a lookup or random generation of a value within that partition, and use it for test.
+				Stress-Axis Pattern
+					Identify a system response to verify.
+					Identify a stress axis (for example, number of items, size of items, frequency of request, concurrency of requests, complexity of data structures, and dimensionality of input).
+					Identify a starting level of stress.
+					Verify and measure system response.
+					Increase stress, and repeat cycle until system response fails.
+					Switch to another stress axis.
+					Increase the level of that axis until failure.
+					Additionally, add concurrent stress axes.
+					Increase the number of concurrent axes until failure.
+				Heuristic of Error-Mode Detection Pattern
+					Enumerate past human-error modes.
+					Select a mode that has observed recurrence.
+					Identify a scope in which the failure mode might apply, and routinely test for that failure until you are convinced that it is not manifested.
+				File Test Pattern
+					Identify and define files and file semantics to be evaluated.
+					Enumerate failure modes for files.
+					Identify system response for each failure mode to verify (create an Oracle, list).
+					Select each failure mode, and apply it in turn to the designated file.
+					Verify response.
+				Generic Window UI Operations
+					Open/Close/Maximize/Minimize.
+					Active/Inactive.
+					Validate modality.
+					Validate proper display and behavior when on top or behind.
+					Expand/Resize.
+					Move.			
+			1.2)Service Testing
+				Service Integration Testing
+					https://msdn.microsoft.com/en-us/library/hh323698(v=vs.100).aspx
+					Data Setup and Tear Down
+						Do Not Depend on Your Data Being There. You should also clean up any test data that your test creates, or the database quickly becomes polluted.	
+					String Tests
+						String tests verify complex business scenarios that require you to string multiple operation calls together to verify the piece of business functionality. One example of a string test might be: CreateCustomer => AddItemToBasket => PurchaseCart. These tests typically model a user interface workflow, and its interactions with services. 		
+						ScenarioS
+							- Interoperability					
+											In interoperability testing we test the requirements or needs concerned with
+											the ability of our software Service to interact with other specified Services.
+												 Inbound interoperability: Ability to use output from standard, third
+												party, or in-house products as input
+												 Outbound interoperability: Ability to produce output in the format
+												used by standard, third-party, or in-house products
+												 Spawnability: Ability to activate other products
+												 Activatability: Ability to be activated by other products
+										*The Specification-Based Techniques - Allpairs testing technique can be used to select combinations.			
+											*Allpairs testing technique  - Orthogonal Arrays: http://www.guru99.com/orthogonal-array-testing.html	
+										*The Structure-Based Techniques - intercomponent testing technique is useful for designing test cases for interoperability testing.							
+											The intercomponent testing is based on the design of the interfaces. For
+											each function we should be able to find a design description of:
+											 Input: The input parameters required by the function
+											 Functionality (which we are not interested in at this point)
+											 Output: The output parameters resulting from the function	
+											What we need to test are the calls to the functions, that is the interfaces.
+											The coverage element is calls, and the intercomponent coverage is the percentage
+											of the total number of calls that we have covered in a specific integration
+											test.	
+										
+										A few examples of high-level interoperability requirements could be:
+											[I.509] The Service shall obtain a record of a patient’s hospitalization history
+											from the central health register.
+											[I.87] When a patient is discharged, his or her hospitalization history shall be
+											updated in the central health register.
+											[I.4] A discharge letter shall be produced by the letter-writer module when a
+											patient is discharged.										
+											
+					Detecting Service Configuration Errors
+						Create one test for each service to validate that the service, along with its dependencies, is functioning. One way to do this is to create a service operation named IsServiceHealthy
+					New Up the Service
+						Stop all and start 1
+					Create Only the Integration Tests You Need				
+					Do Not Depend on Your Data Being There
+				Service Compatibility Testing
+					https://msdn.microsoft.com/en-us/library/cc300144.aspx
+					
+					
+			1.3) Mobile testing
+				step1) compatiability
+					desktop browsers
+					emulators and simulators
+						Both Emulators and Simulators are virtual devices
+						An emulator can replace the original for 'real' use. A simulator is a model for analysis.
+						Emulators: internal behavior like hardware, firmware and so forth
+						simulator: external behavior like calculating, making transactions 
+					device hardware
+					remote device service
+					multi-browsers
+					
+				step2) functonal testing
+					Feature testing of key functionality
+					Feature testing enhancements																
+					Usability
+						Form factor
+							Touch screens
+							keyboard, trackball
+						Both portrait and landscape orientations
+						Screen size
+						Screen conditions
+							variations in colour gamut, and the ability for users to adjust contrast
+						DPI
+							poor dpi displays
+						share a link to it with their friends using social networks
+						call interrupt						
+					Look and experience
+				step3)Performance
+						on various devices in CPU, memory, and overall performance (including factors such as quality of touch screen)					
+				step4)test env
+					Test using wi-fi and (if possible on several) operator networks
+					
+			1.4)avionic software testing - DO-178B				
+					Approach: 
+						http://www-01.ibm.com/support/docview.wss?uid=swg21177691
+						Testing on the Target
+							In most cases, all of the testing described above will need to be performed on the actual target hardware, or at a minimum, on a target simulator
+						What kind of test must be done to be DO-178B compliant? 
+								Two categories of test cases should be included: normal range test cases and robustness (abnormal range) test cases. Test cases should be developed: 
+								To use valid and invalid values for real and integer input variables. 
+								To exercise the normal transitions during the normal operational conditions and provoke as well transitions which the software requirements do not allow. 
+								To involve arithmetic overflow protection mechanisms. 
+								To activate the possible failure modes of the external systems.
+	
+						Tagging Requirements to Test Cases	: SW Requirement coverage analysis: 100%	
+						Automated Regression Testing	
+						
+					Process					
+						1)Lowlevel testing -> SW Requirement coverage analysis: 100% 
+							1. Statements → Statement coverage : 100% statements coverage is a basic requirement
+							2. Decisions → Decision coverage  100%
+							3. Conditions → Condition coverage  100%
+							4. Execution paths → Path coverage 100%
+
+						2)SW integration testing -> SW Requirement coverage analysis							
+						3)SW and HW integration testing -> SW Requirement coverage analysis
+							
+					Previous experience 
+						The Attitude and Orbit Control System (AOCS) software for the Italian-Dutch Astronomical X-ray Satellite (SAX) has been developed using the following software development method: 
+							Requirement
+								x Customer supplied specifications provided in plain English; 
+								x Use of the (ESA PSS-05, 1991), life cycle model; 
+								x Requirement analysis using Structured Analysis with Hatley and Pirbhai Real Time system extensions (SA/RT) (Hatley, Pirbhai 1988) supported by the Teamwork tool. The process- specifications are written in plain English, including a copy of the relevant requirement number(s); 
+							Design
+								x Software design using Yourdon Structured Design (SD) supported by the Teamwork tool. The module-specifications are written in pseudo code and include a copy of the relevant requirement number(s); 
+							Coding	
+								x Coding in the customer prescribed C-language. 
+									A proprietary C-coding standard was used, enhanced for this specific project. 
+									The coding standard provides a uniform coding style, improving readability, maintainability and modifiability. 
+									Based on experience in many projects recommended constructs are provided 
+									and unwanted constructs are prohibited. 
+									Project enhancements include no recursion (to prevent unpredictable maximum execution times) 
+									and no dynamic memory allocation (to prevent unpredictable maximum memory size);
+								x The entire structured design module-specification was included as comment in the code; 
+							Testing (co 2 he thong hoat dong song song:
+									mot la he thong chinh va mot la he thong du phong 
+									voi nguyen tac hoat dong khac nhau
+									kiem tra ca 2 he thong do trong moi truong thuc 
+									voi TAT CA REAL INPUT DATA and INVALID INPUT DATA 
+									can thiet va doi chieu ket qua voi nhau)
+								x Module testing and integration testing with a self imposed 100% code coverage requirement. 
+									The aircraft display subsystem is designed to operate in both Visual Meteorological Conditions (VMC) and Instrument Meteorological Conditions (IMC).
+									Consequently the correct functioning of the displays is safety critical.
+									Depending on the criticality of the flight parameter, validation is performed by the avionics application in four different ways: 
+										x Coherency test: a check on correct length and parity of the data; 
+										x Reception test: a check on the timely arrival of the data; 
+										x Sensor discrepancy test: a comparison between two data values produced by the two independent redundant sensors; 
+										x Module discrepancy test: a comparison between the two parameter values produced by the same sensor; one value directly read by the system from the sensor, and one obtained from the redundant system via a cross-talk bus.
+									
+							Results
+								After validation and delivery the resulting system contained 1 error in 20,000 lines of non-comment source-code.
+								This error was found during the SAX satellite integration tests plus the entire operational life of the satellite
+								The resulting error density is 0.05 errors per 1000 lines of code.
+								This can be categorised as an extremely low value, refer also to (Hatton 1996).
+								This error density was achieved even though the first delivery consisted of 16,000 lines of code and subsequently about 8,000 lines of code were added/modified resulting in a total size of 20,000 lines of code. 
+							
+							
+				
+	2)Non-functional Testing
+		2.1)Testing for Reliability
+			Objective: Testing for reliability is about exercising an application so that failures are discovered and removed before the system is deployed
+				
+			How to do:
+				Use Component Stress Testing
+					Stress testing is about simulating large workloads to see how the application performs under peak usage conditions
+					With component stress testing you isolate the constituent components and services, figure out what navigational, functional, and interface methods they expose, and create a test front end that calls those methods. For those methods that go to a database server or some other component, you create a back end that provides dummy data in a format it expects. The test apparatus inserts dummy data over and over while observing the results.	
+					The idea here is to stress each component in isolation far beyond what the normal application would experience. For example, use a 1 – 10,000,000 loop just as fast as possible and see if there are discoverable problems. Testing each DLL by itself helps identify gross failures with the component.
+
+				Use Integration Stress Testing
+					After stressing each individual component, you should stress the entire application with all of its components and supporting services. Integration stress testing is largely concerned about interactions with other services, processes, and data structures — from both internal components and other external application services.
+					Integration testing starts with just basic functional testing. You need to know the coded pathways and user scenarios, understand what the users are trying to do, and identify all the ways the user goes through your application.
+					Test scripts should exercise the application according to expected usage. For example, if your application displays a Web page where 99% of the customers will simply search the site and only 1% will actually buy, it makes sense to provide test scripts that stress the search and miscellaneous browse functions. Of course, the shopping cart should be tested too, but expected usage suggests that searching should comprise the majority of test cases
+					Always extend the time of testing as much as your schedule and budget can allow. Instead of testing for a few days or a week, stretch the testing throughout a month, or through a quarterly cycle, or through a year-end cycle, and see how the application functions over a longer period of time.
+
+				Use Real-World Testing
+					Software that is reliable in isolation in a protected test environment may not be reliable in real-world deployment. While isolated testing is useful in the early reliability testing process, a real-world test environment ensures that concurrent applications do not interfere with each other. Such testing often discovers unexpected failure-causing interactions with other applications.
+					You need to ensure that the new application can run in the server space, in the final configuration, with the full experience of the expected customer event profile. The test plan should include running the new application in the final target environment or as close to the target environment as possible. This can usually be done with a partial replication or careful sharing of the final environment
+
+				Use Random Destruction Testing					
+					One of the easiest ways to test for reliability is by using random input. This type of testing endeavors to crash or hang the application by providing spurious, non-logical input. The input can be keyboard or mouse events, program message streams, Web pages, data caches, or any other input condition that can be forced into the application. You should use random destruction testing to test important error paths and expose bugs in your software. Such testing improves code quality by forcing failures so you can observe return error handling
+					
+				
+		2.2) Testing for performance
+					For example, test the application to determine how it performs when many clients are accessing it simultaneously. A multi-threaded test application can simulate multiple clients in a reproducible manner; each thread represents one client. If the application accesses a database, the database should contain a realistic number of records, and the test should use random (but valid) values for data entry. If the test database is too small, the effects of caching in the database server will yield unrealistic test results. The results might also be unrealistic if data is entered or accessed in unrealistic ways. For example, it is unlikely that new data would be created in alphabetical order on the primary key.					
+					Step 1)Analyze
+						An operational profile is a description of:
+							 How many
+							 Of which user groups
+							 Will use what parts of the system
+							 When
+							 How much and/or how often
+							
+						What should calculate
+							- Time behavior: Attributes of software that relate to response and processing times and on throughput rates in performing its function.  metrics define a set of measurements that might be useful for predicting how the computer will respond (timing-wise) during operation. Remember that these are internal metrics, so the metric may be calculated or simulated.
+														-response time
+																A measure of the estimated time to perform a given task. This measurement estimates the time it will take for a specific action to complete based on the efficiency of the operating system and the application of the system calls. Any of the following might be estimated: 
+																			■ All (or parts) of design specifications 
+																			■ Complete transaction path 
+																			■ Complete modules or parts of the software product 
+																			■ Complete system during test phase
+																Clearly, a shorter time is better. The inputs to this measurement are the known characteristics of the operating system added to the estimated time in system calls. 			
+														-throughput time
+																A measure of the estimated number of tasks that can be performed over a unit of time. This is measured by evaluating the efficiency of the resources of the system that will be handling the calls as well as the known characteristics of the operating system. The greater this number, the better. 
+														-turnaround time
+																A measure of the estimated time to complete a group of related tasks performing a specific job. As in the other time-related metrics, we need to estimate the operating system calls that will be made and the application system calls involved. The shorter the time, the better. The same entities listed for response time can all be estimated for this metric
+							- Resource behavior: Attributes of software that relate to the amount of resources used and the duration of such use in performing its function. 
+									-i/o utilization
+											A measure of the estimated I/O utilization to complete a specified task. The value of this metric is the number of buffers that are expected to be required (calculated or simulated). The smaller this value is, the better. Note that each task will have its own value for this metric. 
+									-i/o utilization message density
+											A measure of the number of messages relating to I/O utilization in the lines of code responsible for making system calls. To calculate this value, count the number of error messages pertaining to I/O failure and warnings and compare that to the estimated number of lines of code involved in the system calls using the formula X = A / B where A is the number of I/O-related error messages and B is the number of lines of code directly related to system calls. The greater this size, the better. 
+									-memory utilization
+											A measure of the estimated memory size that the software system will occupy to complete a specified task. This is a straightforward estimation of the number of bytes; each different task should be estimated. As expected, the smaller this estimated footprint, the better.
+									-memory utilization message density
+											 A measure of the number of error messages relating to memory usage in the lines of code responsible for making the system calls that are to be used. To calculate this metric, count the number of error messages pertaining to memory failure and warnings and compare that to the number of lines of code responsible for the system calls using the formula X = A / B where A is the number of memory-related error and warning messages and B is the number of lines of code directly related to the system calls. The greater this ratio, the better. 
+									-transmission utilization
+											A measure of the amount of transmission resources that will likely be needed based on an estimate of the transmission volume for performing tasks. This metric is calculated by estimating the number of bits that will be transmitted by system calls and dividing that by the time needed to perform those calls. As always, because this is an internal value, these numbers must all be either calculated or simulated. And, finally, ISO 9126-3 defines efficiency compliance as a measure of how compliant the system is estimated to be against applicable regulations, standards, and conventions. To calculate this, we use the formula X = A / B where A is the number of items related to efficiency compliance that are judged—in reviews—as being correctly implemented and B is the total number of compliance items. The closer this value is to one, the more compliant it is. 					
+					
+					Step 2) Test Env
+						After defining performance goals and developing performance tests, run the tests once to establish a baseline. The more closely the certification environment resembles the production environment, the greater the likelihood that the application will perform acceptably after deployment. Therefore, it is important to have a realistic certification environment at the outset.
+						
+					Step 3) PERFORMANCE TEST DESIGN PATTERN
+						Stress-Axis Pattern
+							Identify a system response to verify.
+							Identify a stress axis (for example, number of items, size of items, frequency of request, concurrency of requests, complexity of data structures, and dimensionality of input).
+							Identify a starting level of stress.
+							Verify and measure system response.
+							Increase stress, and repeat cycle until system response fails.
+							Switch to another stress axis.
+							Increase the level of that axis until failure.
+							Additionally, add concurrent stress axes.
+							Increase the number of concurrent axes until failure.		
+			
+					Step4) Stress Testing
+						Stress testing, which is a specialized form of performance testing, is similar to destructive testing in other fields of engineering. The goal of stress testing is to crash the application by increasing the processing load past performance degradation until the application begins to fail due to saturation of resources or the occurrence of errors
+						
+					Step5) Monitoring
+						Testing the performance of a cloud service
+							before deploying it to the cloud
+								you can have Profiler tool collect profiling data of application(process) and then analyze it locally
+										Use the Visual Studio profiler to:
+												Determine which functions take the most time.
+												Measure how much time each part of a computationally intensive program takes.
+												Compare detailed performance reports for two versions of a service.
+												Analyze memory allocation in more detail than the level of individual memory allocations.
+												Analyze concurrency problems in multithreaded code.
+							When you publish a cloud service to cloud
+								you can have Profiler tool collect profiling data of process and then analyze it locally
+								You can also use Diagnostic tools to track a variety of performance counters of an cloud service or virtual machine
+									Azure diagnostics captures system data and logging data on the virtual machines and virtual machine instances that run your cloud service and transfers that data into a storage account of your choice
+										Use Azure Diagnostics to collect:
+												Statistics on web pages or services, such as requests and connections.
+												Statistics on roles, such as how often a role is restarted.
+												Overall information about memory usage, such as the percentage of time that the garbage collector takes or the memory set of a running role.
+										
+					Step6) Test ware
+						Load Testing on Cloud Computers							
+							Typically, the real work begins after you create the load test. 
+								At this point, the test team needs computers to host the Test Agents that actually run the load test. 
+								For example, if you want to put a 5,000-user load on your Web site and you can support 500 users per computer running the required tests, 
+								then your test team will need to acquire, provision and manage an additional 10 computers.
+							Load testing service with Auto-provisioned machines
+								However, using the option in the Local.TestingSettings file, Visual Studio Online cloud load test can take care of all this for you. 
+									By default, cloud load test will automatically start an Azure-hosted agent for every 500 users. 
+									Each agent has two cores.
+							Load testing service with Self-provisioned machines and Cloud-load agent							
+								Cloud-load agent: This is the agent that can work with the CLT service. This agent will be installed when you use self-provisioned machines
+							Using their own load test and virtual machines in Cloud - Self-provisioned machines
+								Self-provisioned machines: These are load generating machines that you can provision on your own 
+
+							
+			
+		2.3) Testing for scalability
+				These tests involve stressing the system to look at issues such as maximum throughput, maximum number of users.
+				http://www.it-checklists.com/Scalability_Requirements.html
+					If I add a 2nd CPU (or even more) into the server or purchase a server with more CPU's
+						can the application utilize the additional CPU's?
+						will my single long running report or batch job utilize more than one CPU and finish in less time?
+					If I purchase a 2nd server 
+						Is the application designed for multi-server deployment?
+						Would using an external workload balancer distributing requests to 2 servers end up in duplicate customer-ID's ?			
+
+					
+		2.4) Testing for Availability
+			Objective: Verify that software is capable of performing a failure-free operation for a specified period of time in a specified environment
+			How to do:
+						Monitor MTBF (mean time between failures) is a measure of how reliable a hardware product or component is. For most components, the measure is typically in thousands or even tens of thousands of hours between failures. For example, a hard disk drive may have a mean time between failures of 300,000 hours. A desired MTBF can be used as a quantifiable objective when designing a new product. The MTBF figure can be developed as the result of intensive testing, based on actual product experience, or predicted by analyzing known factors. The manufacturer may provide it as an index of a product's or component's reliability and, in some cases, to give customers an idea of how much service to plan for.
+							Most sources define this term to mean average time between failures .
+								A small time interval between successive failures tells us that the software system is failing frequently, and hence the reliability level is too low
+								At the beginning of system-level testing, usually a large number of failures are observed with small time intervals between successive failures. As system testing continues and faults are actually ﬁxed, the time interval between successive failures increases, thereby giving an evidence that the reliability of the product is increasing. By monitoring the time interval between successive failures, one gets an idea about the reliability of the software system.
+						
+								The formula for calculating the MTBF is: MTBF = T/R.
+									T = total time R = number of failures		
+								Example:
+								Suppose it is desired to estimate the failure rate of a certain component. A test can be performed to estimate its failure rate. Ten identical components are each tested until they either fail or reach 1000 hours, at which time the test is terminated for that component. (The level of statistical confidence is not considered in this example.) The results are as follows:
+								Estimated failure rate is
+										6  failures  /  7502  hours     = 0.0007998  failures / hour   = 799.8 × 10 − 6    failures / hour
+										or 799.8 failures for every million hours of operation.
+										
+			https://msdn.microsoft.com/en-us/library/aa292184(v=vs.71).aspx								
+				Test the Change Control Process
+					test and validate all of configuration process
+					
+				Test Catastrophic Failure
+					to create outages of a catastrophic nature and test the recovery process (and proof of a backup strategy that works)
+						Example1: pull the building's power plug at midnight and see how long it takes to recover
+				
+				Test the Failover Technologies
+					Objective: The designed ability of a server, network or other computer system to switch over automatically to a redundant or standby system in order to avoid loss of access in the event of a failure of the primary system.
+					How to do:
+					include both servers and RAID disks (redundant array of independent disks) is a data storage virtualization technology that combines multiple physical disk drive components into a single logical unit for the purposes of data redundancy, performance improvement, or both.
+						Example1: pick a favorite piece of hardware, say a disk controller or drive, and loosen the card or pull the connection. Then watch and measure the recovery team as they locate and replace the failed hardware	
+						Example2: As another test idea, let the application run for a few hours, put a few dozen users on the system making client requests, and then pull the power plug on a front-end server and a back-end data store. Watch as the clustering failover technology restarts the failed application service on another server. The application should not only stay online, but every user process should be completed correctly. Again, observe and measure the recovery team as it identifies and replaces the server hardware.
+				
+				Test the Recovery
+					This test involves forcing the system to fail in a variety of ways to ensure that: 
+						The system recovers from faults and resumes processing within a pre-defined period of time. 						
+						Data recovery and restart are correct in case of auto-recovery. If recovery requires human intervention, then the mean time to repair the database is within pre-defined acceptable limits.													
+						3.1.1.6 Recovery from Shutdown  
+								Ensure the program recovers from an abrupt shutdown. 
+								For example, close the program using the terminate or kill command (in Windows, use the task manager to end the process), 
+								then see if the program can be restarted. Ensure that the program recovers to the previous state when restarted, 
+								if this is supposed to occur. 
+								
+
+				Test the Monitoring Technology		
+					using the intended monitoring reports and make sure that you plainly see resource consumption data and — especially — all of the test outages
+				
+				Test for Resource Conflicts
+					Applications often run slowly because of competition for resources such as CPUs, memory, disk I/O, and network bandwidth. When an application service must wait for hardware to become available in order to complete the task, or when several background events are occurring simultaneously, your application may run slowly. This affects perceived availability in this way: a slow application is technically "available," but who wants to wait for it? It might as well have failed.
+					Testing for resource conflicts should be conducted in a full, production-like target environment where transient workloads cause multiple applications to compete for resource allocation.
+						Example1: Availability engineering requires in-depth consideration of an application's interactions with other system processes		
+
+
+				Test the fault-tolerant
+					This test involves forcing the system to fail in a variety of ways to ensure that: system returns to a safe condition in the event of a failure or malfunction
+						The system is fault-tolerant, which means that processing faults do not halt the overall functioning of the system.
+						
+						invalid API-requests
+							[ROB.1] The listener shall not terminate in case of invalid API-requests; the listener shall reject those.
+							Threat: The listener terminates in case of an invalid API-request. 
+							Design Pattern: Strong input validation 
+							Testing this requirement: Call API with wrong number of parameters, with wrong data types, with values exceeding the allowed range, with special characters e.g. white spaces, control-sequences, characters beyond standard ASCII-range, … 
+							
+						flood of requests	 
+							[ROB.2] The listener shall be resistant against unexpected flood of requests (which could be a real unexpected load-peak, the result of errors in the calling application resulting in infinite number of retries, or an intentional attack).
+							Threat: The listener terminates or stalls under an unexpected flood of requests. 
+							Design Pattern: Ability to count and limit the number of requests or open sessions accepted per source (server, IP-number), username. Return a defined error message. 
+							Testing: Submit more requests then the API can handle. 
+							Comment:The calling application needs to treat this error message accordingly! 
+							
+						flood of new application processes	 
+							[ROB.3] The listener shall never spawn that many application processes such that the server hits a maximum process limit or runs out of memory, or the dedicated database sessions created by the application processes causes the database to exceed the maximum session limit.
+							Threat: The server crashes or stalls when reaching the process- or memory limit. 
+							Design Pattern: Listener needs to be capable of keeping track of spawned and terminated application processes, and limiting those to a configurable limit. 
+							Testing: Cause a load-situation that listener will spawn maximum number of application processes, and verify if after further increase listener rejects new requests. 
+							Comment: The calling application needs to be also robust against termination in case that listener rejects API-requests! 
+						
+						Unable connect to the database								
+							[ROB.4] In case that the application process cannot connect to the database (e.g. database exceeded the session limit, or the account has been locked), the application process shall not mutate to a zombie process but terminate with an error message.
+							Threat: Server crashes due to too many zombie-processes 
+							Design Pattern: Implement exception handling 
+							Monitoring: Monitor for existence of zombie processes, create warn- and alarm notification on defined thresholds. 
+							
+						flood of database connections	 
+							[ROB.5] The database shall be protected from reaching the session limit caused by unexpected number of database connections, e.g. from application processes or interfaces opening a new database connection per request without closing / log out previous database session.
+							Threat: The database reaches the session limit and rejects new sessions resulting in a partial unavailability of service. 
+							Design Pattern: Use either “only one database session per application process instance” or use connection / session pooling. 
+							Testing this requirement:Verify that the number of database sessions does not increase beyond the required and designed level. 
+							Monitoring: monitor number of database sessions and warn / alert when reaching warning and alarm threshold. 
+							Last line of defence: Locking database account of that interface, user or application module causing too many database sessions. 
+							Pre-Requisite: using different user accounts for each interface and application module.				
+							
+						testing on Out of Sample data
+							• implement at least one valid value 
+							• implement at least one of each type of invalid value 
+							• implement boundary values 
+									
+						3.1.1 General Test
+							3.1.1.5 Multiple Instances  
+									Check to see if multiple instances of an application can be run simultaneously. 
+									If running multiple instances is not allowed, ensure that it cannot happen. 
+									Check to see what happens when you try to start an application that is already running. 
+									If it is allowed, ensure that all instances work properly. 
+									The open window may need to be moved on the display to see if another instance window has opened behind it. 	
+							
+							3.1.1.7 System Resource Usage  
+									Check to see if there are problems with system resource usage. 
+									This includes top-level checks for memory leakage and for usage of items such as handles, threads, and graphical device interface (GDI) objects. 
+									This testing includes going to a known state of the application and using the Window’s task manager or UNIX ps -aux or ps -ef 
+									to view the properties of the process or processes in question, and then noting the parameters of interest. 
+									After running the application for a period of time, return to the same base state and recheck the parameters. A large increase in any of these parameters may indicate a problem area. These top-level tests will not definitively expose a problem, but they may indicate areas that need further investigation. 	
+							3.1.1.8 Time Synchronization  
+									If the application depends on a synchronized time source, 
+									ensure that disruption and/or corruption of the time signal is appropriately handled. 
+									You should set the time source to an abnormal time, turn the time source off, 
+									induce a jump in the time (forward and/or backward), or disconnect the time source from the application platform. 
+									Ensure the error is caught and properly handled.
+						3.1.2 Graphical User Interface Tests
+								3.1.2.1 Invalid Input  
+									These tests try to ensure that invalid user inputs are not accepted. 
+									In most cases, it would be extremely difficult to test every instance of user input, 
+									so select some representative inputs from different screens or different sections of the program and test some invalid inputs. 
+									It may take some effort to determine what the valid ranges are for some inputs. 
+									Both valid and invalid input information should be captured during requirements analysis and decomposition 
+									to support requirements-based verification testing. Take note of the response to invalid data: 
+									Is it simply accepted, is the data rejected without any warning message, or is a warning displayed? 
+									One condition to look for is incorrect input of time information. S
+									ome programs may “roll over” 80 minutes to an input of 1 hour and 20 minutes
+						3.1.3 Network Tests
+								3.1.3.1 Network Port Unavailable  
+									Verify that the program appropriately detects, handles, and reports when a needed network port is unavailable (i.e., possibly in use by another program or in a close-wait state). Note that sometimes the absence of a resource can actually be caused by a delay in response and not a missing resource. This situation may not be testable unless the program accepts incoming network connections. 
+								3.1.3.2 Lost Network Connection  
+									Unplug the network cable during different phases of operation. These phases can include start-up and during any specific operations that are network dependent. Verify that lost network connections are detected, handled, and appropriately reported. Verify that the connection is properly re-established when the cable is restored, that the re-connection is appropriately reported, and that the application continues execution as appropriate. 
+								3.1.3.3 Loss of Some Network Connections  
+									Verify that the system is able to operate properly in a degraded mode (i.e., when one or more network connections are lost or could not be established so there is only partial connectivity). This test requires the ability to shut down other computers. For this test, you want to ensure that the program operates properly based on the connectivity that is still available. For example, you want to ensure that functions that are no longer available are properly grayed out or are handled appropriately. 
+								3.1.3.4 Program Termination  
+									Verify that network connections are properly terminated when the application terminates normally or abnormally. Terminate the program normally, and ensure that the network connections have been terminated. To ensure that network connections have been terminated, you can open a command prompt. (In Windows, select Run from the Start menu, and type CMD and then netstat.) Next terminate the program abnormally (in Windows, use the Task Manager) and, again, check the network connections. Note: It could take up to 90 minutes for abnormally terminated connections to reset			
+								3.1.3.5 Corrupt Network Data  
+									This is a more invasive test that may not be appropriate in all situations. You can do a simple test using the telnet utility to send random character strings to a known port. A better method of testing uses external tools to input corrupt data. You would need to send malformed messages using User Datagram Protocol (UDP) and/or Transmission Control Protocol (TCP) 
+									and make sure the application properly detects and handles these malformed messages. 
+								3.1.3.6 UDP Tests  
+									If the application uses UDP as a communications protocol, you may want to check to ensure that the application handles lost messages and that it can detect and handle messages from unexpected hosts. You should ask the developer if the data are validated on input. For UDP transmissions, the application should check to determine where the incoming messages originate, and it should reject any messages from unexpected sources. The application also must be able to handle messages arriving out of sequence. To check this, you would need to use a tool to open a simple socket and send a message. You would then check the application to see if the message was accepted, rejected, and/or logged. 
+		
+						3.1.4 Database Tests 
+								If you are testing an application that uses a shared database, you should consider using some or all of the tests in this section. Some tests may not be applicable to specific system implementations, so you may have to gather additional information on the application to decide which tests should be performed. 
+								3.1.4.1 Database Login Failures  
+									Ensure that the database properly handles and reports failures to login to the database. This test will require disabling the database by disabling or unplugging the server or by renaming the database and then trying to access it from the application. Sometimes the absence of a resource can actually be caused by a delay in response and not a missing resource. 
+								3.1.4.2 Lost Database Connection  
+									This test is closely related to network tests in the previous section. In this test, you will verify that the program attempts to reconnect to the database(s) when a connection is lost. If the database is hosted on a separate server, this test can be performed by disconnecting that server from the network. If the application is continuously connected to the database, ensure that an appropriate message is displayed when the database disconnects and another message is displayed when the connection is re-established. Ensure that the application does not hang when attempting database access while the database is down. 
+								3.1.4.3 Database Locking/Updates  
+									Verify that the program or system appropriately locks database records during an update or transaction. This test will require two or more users to access the database simultaneously. Another user should attempt to access a record that is being updated by the first user. Proper locking of the database during updates and transactions is vital for ensuring the integrity of the database. 							
+									The requirements for distributing database updates will vary from system to system. Ensure that the application receives updated database records when they are changed by a different user or another application per the requirements. This test requires two or more users to be accessing the database. 
+								3.1.4.4 Corrupt Database Records  
+									This is more severe test and will not be appropriate in all situations. This test verifies that the program can handle corrupt database records. To perform this test, a dummy database record will need to be created and then modified to produce a record that cannot be properly read by the system (for example, a record that is missing a field). Create the corrupt database record and then use the file containing that record in the application. Ensure that the corrupt record is caught and the appropriate error message is produced. 
+								3.1.4.5 Malformed/Malicious Queries 
+									If the user is allowed to enter ad-hoc queries from a user entry screen, a more advanced robustness test would ensure that the application could handle malformed or malicious queries. If ad-hoc queries aren’t properly checked, a user could possibly access and/or change database records by entering a query in place of a variable. Even if the query is not malicious, a malformed query should not cause the application to hang or crash. 
+								3.1.4.6 Database Transaction Errors  
+									This test, which is closely related to the above test, is performed to see what happens when there are database transaction errors. This test verifies that data transactions are rolled backed and are not partially committed when an error is detected. This test entails disrupting the application as it attempts to save a database record. You will need to modify a database record, start to save that record, and then disrupt the save by disconnecting from the database, killing the application, etc. Restart the program and ensure that the last good version of the database is used and not the one that was being written during the disruption. 
+
+						3.1.5 Disk I/O and Registry Tests 
+								As Whittaker points out [Whittaker 03], “Many testers ignore attacks from the file system interface, assuming that files will not be a source of problems for their application. But files and the file system can cause an application to fail. The inputs from a file system are in every way, shape and form the same as inputs from a human user.” These tests are more invasive than the other tests described in this document, and they may not be appropriate for all robustness testing situations. These tests ensure that files used by the application are handled properly. 
+								3.1.5.1 Temporary Files  
+									Verify that temporary files are deleted or reset when the application is restarted after normal and abnormal program termination. You will need to know if any temporary files are created 								
+									
+						3.1.5.2 Remote File System Errors  
+								This test is done to ensure that the application can handle the situation where a remote file server is unavailable. If the software depends on a remote file server, it must be able to handle the situation when the server is not available and either shut down gracefully, or, if possible, allow remaining functionality to be used. To perform this test, the remote file server would be taken offline, and the results of accessing that server would be observed. 
+								3.1.5.3 Missing Files  
+									This test is done to verify that missing file or “file not found” errors are appropriately reported and handled. To test this area, you will need to rename or remove a file (or files) opened by the application. Ensure that there is an appropriate error message when the application tries to access the file and that the program fails gracefully if this does cause failure. You can also test for errors caused by incorrect file permissions. 
+								3.1.5.4 Corrupt Files  
+									This is an advanced test that will not be done in all situations. This test should be done if the application uses configuration files or registry files. This test will verify that corrupted data and/or configuration files (including the registry, if applicable) are detected and errors are appropriately reported and handled. You will need to go into “regedit” (registry edit) and change the path for one or two of the files. Minimize the regedit window and restart the application. Some applications will automatically correct the registry files, other programs may provide an error message, and others may simply not work.  
+									
+	3)TiP Testing
+		TIP-Experiment with Users (Real Users / Live Environment )- Controlled Test Flight:
+			including
+			AB Testing strategy
+			Exposure Control strategy
+				o p1 = internal release
+				o p2 = small external release
+				o p3 = full external release
+				
+				
+				
+				
+-----------------------------------------------------------------------------
+TESTING OF SOFTWARE QUALITY CHARACTERISTICES
+-----------------------------------------------------------------------------
+	FUNCTIONAL TESTING
+
+				• Functionality - functinal requirement
+					- Suitability
+							In suitability testing we test the requirements or needs concerned with the
+							presence and appropriateness of a set of functions for specified tasks and user
+							objectives. In other words we determine whether the software is suitable for
+							helping the user execute his or her intended tasks.
+								 Data availability (i.e., how do we get data, both in terms of background
+								or reference data and/or data from other system information
+								and in terms of data input and change facilities and the associated
+								levels of data validations)
+								 Data handling (i.e., what is data used for, for example, as event-driven
+								interrupts or signals and—not least: calculations, actions, and so forth
+								based on data and other input)
+								 Result presentation (i.e., output facilities, for example, in terms of
+								windows and reports)
+							A few examples of suitability requirements could be:
+									[D.72] The product shall contain a list of all postal codes in the United Kingdom.
+									[K.397] A postal code must be entered as part of an address.
+									[K.398] The postal code may be typed directly or selected from the list of
+									postal codes.
+									
+							*Specification-Based Techniques		
+							Test Design techniques - Modern Design Testcase: Use case & Mockup data  Technique
+							1 Feature = many usecase
+							Usecase = 16-64 testcases
+							(Usecase = 4-8 scenarios
+							scenarios = 4-8 testcases)
+								
+							 Use case testing
+								Testing a use case involves testing the main flow as specified in the steps in the description
+								Alternative flow Depending on the associated risks it may also include testing the variants and exceptions.
+							 Supply with valid and invalid equivalence classes (both for input
+							and output) or Classification Tree Method (for complex domains)	
+							 Always use boundary value analysis (input and output)							
+							 Round up using error guessing
+							 Add sufficient test cases using white-box techniques if completion
+							criteria has not yet been reached (providing it is possible)
+
+							=> refenrece TST-010- Test Design Basics (E) (Modern Experience)
+							the number of testcase is determined by critical usage and frequency usage of usecase.
+							the prioprity of testcase of every usecase is determined by critical usage and frequency usage of that scenarios.
+							=> http://istqbexamcertification.com/what-is-use-case-testing-in-software-testing/
+							
+								* Equivalence partitioning and boundary value analysis
+								* (Domain analysis—not part of the ISTQB syllabus)								
+								Guide to Advanced Software Testing - 4.1 Specification-Based Techniques - Domain Analysis Test Design Example
+									The domain analysis
+									test case design technique is used when our input partitions are multidimensional,
+									that is when a border for an equivalence partition depends on
+									combinations of aspects or variables.
+									
+									 A point is an In point in the domain we are considering, if it is inside
+									and not on the border
+									 A point is an Out point to the domain we are considering, if it is outside
+									and not on the border (it is then in another domain)
+									 A point is an On point if it is on the border between partitions
+									 A point is an Off point if it is “slightly” off the border
+									
+									Example:
+									We can rewrite this requirement to read:
+									length >= 12
+									length < 75
+									width >= 1
+									length – 2 x width >= 10
+									This can be entered in our template:															
+								 State transition testing: embeded								
+								 Use case testing
+					- Accuracy
+							In accuracy testing we test the requirements or needs concerned with the
+							product’s ability to provide the right or agreed upon results or effects.								
+								 Algorithmic accuracy: Calculation of a value from other values and
+								the correctness of function representation
+								 Calculation precision: Precision of calculated values
+								 Time accuracy: Accuracy of time related functionality
+								 Time precision: Precision of time related functionality
+							A few examples of accuracy requirements could be:
+									[230] During calculation all money values shall be rounded; except in
+									the Japanese version, where money values always shall be truncated.
+									[232] All money calculations in euros shall be performed with three decimals.
+									[233] All money calculations in currencies other than euros shall be performed
+									with two decimals.
+									[234] The system shall present
+					- Interoperability					
+							In interoperability testing we test the requirements or needs concerned with
+							the ability of our software system to interact with other specified systems.
+								 Inbound interoperability: Ability to use output from standard, third
+								party, or in-house products as input
+								 Outbound interoperability: Ability to produce output in the format
+								used by standard, third-party, or in-house products
+								 Spawnability: Ability to activate other products
+								 Activatability: Ability to be activated by other products
+								
+						*The Specification-Based Techniques - Allpairs testing technique can be used to select combinations.	
+							Combine teschniques
+								Test Design techniques - Modern Design Testcase: Use case & Mockup data  Technique
+								1 Feature = many usecase
+								Usecase = 16-64 testcases
+								(Usecase = 4-8 scenarios
+								scenarios = 4-8 testcases)
+
+								 Use case testing
+									Testing a use case involves testing the main flow as specified in the steps in the description
+									Alternative flow Depending on the associated risks it may also include testing the variants and exceptions.
+								 Supply with valid and invalid equivalence classes (both for input
+								and output) or Classification Tree Method (for complex domains)	
+								 Always use boundary value analysis (input and output)							
+								 Round up using error guessing
+								 Add sufficient test cases using white-box techniques if completion
+								criteria has not yet been reached (providing it is possible)								
+
+								=> refenrece TST-010- Test Design Basics (E) (Modern Experience)
+								the number of testcase is determined by critical usage and frequency usage of usecase.
+								the prioprity of testcase of every usecase is determined by critical usage and frequency usage of that scenarios.
+								=> http://istqbexamcertification.com/what-is-use-case-testing-in-software-testing/
+							
+							*Classification Tree Method - http://www.eetimes.com/document.asp?doc_id=1200452
+								The classification tree method is a way to partition input and state domains
+								into classes. The method is similar to equivalence partitioning, but can handle
+								more complex situations where input or output domains can be looked at
+								from more than one point of view.
+								
+							*Allpairs testing technique  - Orthogonal Arrays: http://www.guru99.com/orthogonal-array-testing.html
+								selection some testcases from Classification Tree
+						*The Structure-Based Techniques - intercomponent testing technique is useful for designing test cases for interoperability testing.							
+							The intercomponent testing is based on the design of the interfaces. For
+							each function we should be able to find a design description of:
+							 Input: The input parameters required by the function
+							 Functionality (which we are not interested in at this point)
+							 Output: The resulting output parameters produced by the function	
+							What we need to test are the calls to the functions, that is the interfaces.
+							The coverage element is calls, and the intercomponent coverage is the percentage
+							of the total number of calls that we have covered in a specific integration
+							test.	
+							
+						A few examples of high-level interoperability requirements could be:
+							[I.509] The system shall obtain a record of a patient’s hospitalization history
+							from the central health register.
+							[I.87] When a patient is discharged, his or her hospitalization history shall be
+							updated in the central health register.
+							[I.4] A discharge letter shall be produced by the letter-writer module when a
+							patient is discharged.
+							
+					- Security
+						In security testing we test the requirements or needs concerned with the ability
+						to prevent unintended access and resist deliberate attacks intended to gain
+						unauthorized access to confidential information, or to make unauthorized
+						modifications to information or to the program so as to provide the attacker
+						with some advantage or so as to deny service to legitimate users.
+							 Activity auditability: Log facilities for activities, actors, and so forth
+							 Accessability: Access control mechanisms
+							 Self-protectiveness: Ability to resist deliberate attempts to violate
+							access control mechanisms
+							 Confinement: Ability to avoid accidental unauthorized access to
+							facilities outside the application
+							 Protectiveness: Ability to resist deliberate attempts to access
+							unauthorized facilities outside the application
+							 Data integrity: Protection against deliberate damage of data
+							 Data privacy: Protection of data against unauthorized access
+						Security testing can be split into functional security testing and technical
+						security testing.
+							In functional security testing we test the fulfillment of security attributes that can be explicitly expressed in requirements	
+								[623] The system shall ensure that each registered user is member of at least
+								one of the specified user groups.
+								[65] The system shall ensure that only users with delete privilege may discharge
+								patients.
+								[72] The system shall ensure that only users with extended read privilege may
+								see the full hospitalization history for a patient.
+						Many of the techniques may be used in functional security testing,
+							*defect-based techniques
+								 Taxonomies: A taxonomy is an ordered hierarchy of names for something. In this context it is an ordered hierarchy of possible defect types.
+								 Fault Injection and Mutation: In this technique defects are deliberately inserted into the source code, either by hand or by the use of tools.
+							*experience-based techniques
+								 Errorguessing
+								 Checklist-based
+								 Exploratory testing								
+								
+							In Technical Security Testing we test the requirements or needs concerned with the ability
+								to prevent unintended access and resist deliberate attacks intended to gain
+								unauthorized access to confidential information, or to make unauthorized
+								modifications to information or to the program so as to provide the attacker
+								with some advantage or so as to deny service to legitimate users.		
+								
+							*Experience-Based Testing Techniques - Attacks
+								Attacks techniques with checklist needed to be updated
+									User interface attacks:
+										 Apply inputs that force all the error messages to occur
+										 Apply inputs that force the software to establish default values
+										 Explore allowable character sets and data types
+										 Overflow input buffers
+										 ......
+									Stored data attacks:
+										 Apply inputs using a variety of initial conditions
+										 Force a data structure to store too many or too few values
+										 Investigate alternate ways to modify internal data constraints
+										 ......
+									Media based attacks:
+										 Fill the file system to its capacity
+										 Force the media to be busy or unavailable
+										 Damage the media
+										 ......
+									Other ways of attacking a product may be trying to make unauthorized
+										 Access to and control over resources, such as restricted files and data
+										 Execution of programs or transactions
+										 Access to and control over user accounts
+										 Access to and control over privilege management
+										 Access to and control over network management facilities
+										 ......
+				• Usability  - functional requirement
+					Usability is the suitability of the software for its users, in terms of the effectiveness,
+					efficiency, and satisfaction with which specified users can achieve
+					specified goals in particular environments or contexts of use.
+					*Techniques to use may be:
+						 Static tests: can be performed as reviews and inspections of usability specifications
+						 Verification and validation of the implementation: of the usability requirements are performed on the working system.
+						 Surveys and questionnaires: may be used where subjective measures, such as the percentage of representative future users who like or dislike the user interface, are needed
+					- Understandability
+							has got to do with how difficult it is to recognize the
+							logical concept and find out how to apply it in practice. This may cover the:
+							 Extent to which the system maps the concepts employed in the
+							business procedures
+							 Extent to which existing nomenclature is used
+							 Nature and presentation of structure of entities to work with
+							 Presentation of connections between entities
+					- Learnability
+							concerns the learning curve for the product. This may cover the:
+							 Extent to which a user of the system can learn how to use the
+							system without external instruction
+							 Presence and nature of on-line help facilities for specified parts of
+							the system
+							 Presence and nature of off-line help facilities for specified parts of
+							the system
+							 Presence and nature of specific manuals
+					- Operability
+							is about what the product is like to use and control in deployment.
+								This may cover the:
+								 Presence and nature of facilities for interactions with the product
+								 Consistency of the man-machine interface
+								 Presence, nature, and ordering of elements on each form
+								 Presence and nature of input and output formats
+								 Presence and nature of means of corrections of input
+								 Presence and nature of navigational means
+								 Number of operations and/or forms needed to perform a specified
+								task
+								 Format, contents, and presentation of warnings and error messages
+								 Presence and nature of informative messages
+								 Pattern of human operational errors over stated periods of time under
+								stated operational profiles according to defined reliability models
+					- Attractiveness
+							has got to do with how the users like the system and what
+							may make them choose to acquire it in the first place. This may cover the:
+								 Use of colors
+								 Use of fonts
+								 Use of design elements, such as drawings and pictures
+								 Use of music and sounds
+								 Use of voices (male and female), languages, and accents
+								 Layout of user interfaces and reports
+								 Presence and nature of nontechnical documentation material
+								 Presence and nature of technical documentation material
+								 Presence and nature of specified demonstration facilities
+								 Presence and nature of marketing material
+	NON-FUNCTIONAL TESTING
+	
+				• Reliability - nonfunctional requirement
+					The goal of reliability testing is to valuate the reliability we have obtained.
+					Concerning reliability we have got to be realistic: It is impossible to produce 100% fault-free products!
+					The test object is the complete product. The reliability testing should be based on operational profiles specified for the product, and reliability goals expressed in requirements.
+					The test must go on until “reliable” data has been obtained.
+					
+					
+					- Maturity
+						A specific reliability may be used as a test completion or test exit criterion for the system testing, allowing for earlier reliability testing
+						During reliability testing it is essential to collect measurements for the evaluation
+						 Mean time between failures (MTBF)
+						 Failures per test hour
+						 Failures per production time (typically months)
+						 Failures per number of transactions
+						Picture: Reliability Growth Curve Reflecting Out-of Control Process
+						A few examples of reliability requirements are:
+							[34] The MTBF for the product shall be more than one month on average in
+							the first year of production.
+							[72] The product shall have no more than two failures of severity 1 reported
+							in the first six months of production.
+							[281] The product shall have less than three failures per 10,000 transactions.
+							For testing completion criteria we may have reliability goals like:
+							The testing can stop when less than one failure of severity 1 has been found
+							during 20 hours of testing on average over at least two weeks of testing.
+					- Fault tolerance - Robustness Testing
+						Fault tolerance or robustness is the product’s ability to maintain a specified level of performance in the presence of software defects or infringement of a specified interface.	
+						example: http://doc.akka.io/docs/akka/2.4/java/fault-tolerance-sample.html
+							 Containment of defects to specified parts of the system
+							 Reactions to failures of a given severity
+							 Self-monitoring of the operations and self-identification of defects
+							 Ability to allow specified work to continue after a failure of specified
+							severity for specified parts of the system under specified conditions
+							 Loss of specified operations (functionality requirement or set of
+							functionality requirements) in case of failure of specified severities
+							in specified periods of time for specified parts of the system
+							 Loss of specified data in case of failure of specified severities in
+							specified periods of time for specified parts of the system
+								Example: Failures from external sources could, for example, be caused by lack of
+								external storage capacity, external data storage not found, external services
+								not available, or lack of memory.
+								
+								Testing robustness in system testing and/or acceptance testing may
+								require the use of simulators or other tools to expose the product to external
+								problems otherwise difficult to produce.
+					- Recoverability
+						Recoverability is the product’s ability to reestablish its required level of performance and recover the data directly affected after a failure.
+							 Downtime after a failure of specified severities in specified periods
+							of time for specified parts of the system
+								Downtime after a failure, including time to reestablish data, is often measured as mean time to repair (MTTR).
+							 Uptime during specified periods of time for specified parts of the
+							system over a specified period of time
+							 Downtime during specified periods of time for specified parts of the
+							system over a specified period of time
+							 Time to reestablish consistent data in case of failure causing
+							inconsistent data
+							 Built-in backup facilities
+							 Need for duplication (standby machine)
+							 Redundancy in the software system
+							 Reporting of effects of a crash
+							 “Advice” in connection with restart	
+					
+
+				• Efficiency - nonfunctional requirement
+					The testing of the nonfunctional quality attributes must be executed in
+						a realistic environment reflecting the specified circumstances. This can be in
+						terms of, for example, hardware, network, other systems, timing, place, load
+						patterns, and operational profiles.
+						An operational profile is a description of:
+						 How many
+						 Of which user groups
+						 Will use what parts of the system
+						 When
+						 How much and/or how often
+					In order to perform much of the technical testing to be discussed below, we
+					have to set up test cases matching the operational profiles we are going to test
+					and measure under.
+	
+					- Time behavior (performance):
+						This may cover requirements concerning:
+							 The response time for specified online tasks under specified
+							conditions
+							 The elapsed time for transfer of specified data under specified circumstances
+							 The internal processing time (for example, in CPU cycles) for
+							specified tasks under specified conditions
+							 The elapsed processing time for specified batch tasks under specified
+							conditions
+							
+							Expectations towards performance must be expressed in performance requirements.
+								[P.65] The creation of a full report of all the clients as specified in Req. {F.89}
+								shall not take more than 15 minutes if launched between 8:00 and 16:00 on
+								normal weekdays.
+								[P.72] The creation of a full report of all the clients as specified in Req. {F.89}
+								shall not use more than 35% of the CPU time.
+							
+						Load testing is a special subtype of performance testing concerned with the	product’s behavior under specified load conditions.
+							Load has two aspects, namely:
+							 Multiuser with ordinary realistic numbers of users
+							 Large, though still realistic number (volume) of concurrent users
+							
+						Stress Testing
+							Stress is an expression of the product’s capability for handling extreme situations.
+								[87] The system shall not crash but issue an error message and stop execution
+								after acknowledgment, if too much data is loaded in the data load described
+								in requirement [DL931].	
+						Scalability Testing
+							Monitored
+							This technique is more a scalability assessment; what we are aiming at is
+							finding out how the product reacts to growth in, for example, number of users
+							or amounts in data.
+							
+							
+					- Resource behavior:
+						Resource utilization is the expectations towards the product’s use of appropriate
+						amounts of resources when the software performs its functions, under
+						stated conditions.
+							 The amount of CPU resources used for specified functions
+							 The amount of internal memory resources used for specified
+							functions
+							 The amount of external memory resources used for specified
+							functions
+							 Levels of memory leakage
+							 The presence, appropriateness, and availability of human resources,
+							peripherals, external software, various material
+							
+				• Maintainability - nonfunctional requirement
+					In maintainability testing we test the requirements or needs concerned with the product’s ability to be analyzed and modified
+					- Analyzability: Analyzability is the ability of maintainers to identify deficiencies, diagnose
+						the cause of failures, and identify areas requiring modification to implement
+						required changes. A way to measure analyzability is MTTR, mean time to repair.
+					Analyzability may cover aspects like:
+							 Understandability: Making the design documentation, including the
+							source code, understood by maintainers
+							 Design standard compliance: Adherence to defined design standards
+							 Coding standard compliance: Adherence to defined coding standards
+							 Diagnosability: Presence and nature of diagnostic functions in the code
+							 Traceability: Presence of traces between elements, for example,
+							between requirements and test cases, and requirements and design
+							and code
+							 Technical manual helpfulness: Nature of any technical manual or
+							specification
+					- Changeability: Changeability is the capability for implementation of a specified modification in the product.
+							 Modularity: The structure of the software
+							 Code change efficiency: Capability for implementing required changes
+							 Documentation change efficiency: Capability for documenting
+							implemented changes
+					- Stability: Stability is the capability of the product to avoid unexpected effects from
+						modifications of the software, that is, to the risk of unexpected effects from
+						modifications.
+						Stability may cover aspects like:
+							 Data cohesion: Usage of data structures
+							 Refailure rate: Pattern of new failures introduced as an effect of
+							implementation of required changes
+							Experience shows that in general 50% of the original number of defects
+							remain in a product after defects are corrected. These are distributed like this:
+								 Original defects remaining 20%
+								 Existing defects revealed after correction of others 10%
+								 New defects introduced during defect correction 20%
+					- Testability: Testability is the capability of validating the modified system, that is, how
+						easy it is to perform testing of changes, either new tests or confirmation test,
+						and how easy it is to perform regression testing.
+						
+				• Portability - nonfunctional requirement
+					we test the requirements or needs concerned with the product’s ability to be transferred into its intended environment.
+					- Adaptability: Adaptability is the capability of the software product to be adapted to different
+						specified environments without applying actions or means other than
+						those provided for this purpose for the system.
+						
+						Adaptability may cover aspects like:
+							 Hardware dependency: Dependence on specific hardware for the system’s
+							adaptation to a different specified environment
+							 Software dependency: Dependence on specific external software for the
+							system’s adaptation to a different specified environment
+							 Representation dependency: Dependence on specific data representation
+							for the system’s adaptation to a different specified environment
+							 Standard language conformance: Conformance to the formal standard
+							version of a programming language
+							 Dependency encapsulation: The isolation of dependent code from independent
+							code
+							 Text convertability: The capability for converting text to fit a specified
+							environment
+					- Installability:
+						Installability may cover aspects like:
+						 Space demand: Temporary space to be used during installation of
+						the software in a specified environment.
+						 Checking prerequisites: Facilities to ensure that the target environment
+						is meeting the demands of the product, for example, in terms of operating
+						system, hardware, and middleware.
+						 Installation procedures: Existence and understandability of installation
+						aids such as general or specific installation scripts, installation manuals,
+						or wizards. This may also include requirements concerning the time
+						and effort to be spent on the installation task.
+						 Completeness: Facilities for checking that an installation is complete, for example, in terms of checklists from configuration management
+						 Installation interruption: Possibility of interrupting an installation.
+						and rolling any work done back to leave the environment unchanged
+						 Customization: The capability of setting or changing parameters at
+						installation time in a specified environment.
+						 Initialization: The capability of setting up initial information at installation
+						time, both internal and external in a specified environment.
+						 Deinstallation: Facilities for removing the product partly (downgrading)
+						or completely from the environment.
+					- Coexistence: is the software product’s capability to coexist with other independent
+						software products in a common environment sharing common resources.
+						Today with powerful servers, PCs, and portables and with more and more
+						functionality in everything being controlled by software, the coexistence of
+						systems is a growing issue.
+					- Conformance:
+					- Replaceability:
+						Replaceability is the capability of the product to be used in place of another
+						specified product for the same purpose in the same environment.
+						Furthermore replaceability may cover aspects like:
+							 Data loadability: Facilities for loading existing data into permanent
+							storage in our system
+							 Data convertability: Facilities for converting existing data to fit into
+							our system
+-----------------------------------------------------------------------------							
+TEST STRATEGY
+-----------------------------------------------------------------------------
+	 Test strategy
+			Test strategy identifier
+				1. Introduction
+				2. Standards to use
+				3. Risks to be addressed
+				4. Levels of testing and their relationships
+				For each level, as appropriate
+				4.1 Entry criteria
+				4.2 Exit criteria
+				4.3 Degree of independence
+				4.4 Techniques to use
+				4.5 Extent of reuse
+				4.6 Environments
+				4.7 Automation
+				4.8 Measurements
+				4.9 Confirmation and regression testing
+				5. Incident management
+				6. Configuration management of testware
+				7. Test process improvement activities
+				
+	REQUIREMENTS MANAGEMENT APPROACH		
+		
+		All gathered requirements would be classified and prioritized according to their importance to business, complexity and frequency of use. 
+		All functional areas are to be divided into three priority groups: High, Medium, or Low. Certain priority is assigned for functional area after analyzing the following criteria:
+		•	How many users use a functional area;
+		•	How frequently a functional area is used by users inside one user group 
+		•	How critical from business perspective an area is
+		•	How difficult the functional area implementation is		
+		Actual coverage of the requirements by test cases and test data will be analyzed during the design.
+		Requirements changes will be reflected in the appropriate requirements mapping, design and test documents
+	
+	CRITICAL SUCCESS FACTORS
+	The following important success factors are identified:
+	•	Maturtiry of test analysts.
+	•	Maturtiry of automation test system.
+	•	An adequate requirement Review Process of TestAnalyst, TestLeader, ProductOwner, ScrumMaster.
+	•	An adequate Testcases Review Process of of ProductOwner, ScrumMaster, TestLeader, TM.
+	•	An adequate TestReport Review Process of of TL, TM.
+	•	Test environments to be ready on time (including test data to be used).
+	•	Test environments have support level agreements.
+	•	Integration testing was completely executed in a Pre-Production environment in order to minimize environment specific issues.
+	•	Customer operations to support the integration testing in a Pre-Production environment.
+	•	Customer test environment should be as close to production one as possible. Customer to use business oriented test data during AT phase.
+	
+	6.2	ROLES AND RESPONSIBILITIES 
+
+		Customer
+		1.	Customer Acceptance testing
+		ScrumMaster
+		1.	Ad-hoc testing
+		ProductOwner
+		1.	Ad-hoc testing
+		Test Manager is responsible for the following:
+		1.	Developing the project test strategy
+		2.	Assigning resources to every projects and Assessing the appropriate planning and management of the test resources
+		3.	Assessing the progress and effectiveness of the test effort
+		Test Lead is responsible for the following:
+		1.	Estimation and Planning, organizing, monitoring and managing overall testing activities, 
+			including test design, test preparation, test execution
+		2.	Keeping track on defects in BugTracking
+		3.	Evaluating test coverage, test results and test effectiveness		
+		4.	Producing test reports to TM and ScrumMaster and ProductOwner
+		Test Analyst is responsible for the following:
+		1.	Assessing the system requirements for testability
+		2.	Specifying test cases, test procedures and test data
+		3.	Selecting appropriate test techniques
+		4.	Monitoring coverage of requirements by test case and test data		
+		5.	Participating in the testing
+		Automation Tester is responsible for the following:
+		1.	Developing automation test
+		2.	Test execution
+		3.	Analyzing and logging detected defects
+		4.	Defects verification
+
+	KEY PROCESS INDICATORS (KPIs)	
+		•Automated Tests: > 70%
+		•Percentage of test coverage: 100%
+		•Percentage of test cases have been run: 100%
+		•Number of runs for one TC on main platform: > 5
+		•Percentage of escaped defects: < 5%
+		
+-----------------------------------------------------------------------------		
+TEST PROCESS
+-----------------------------------------------------------------------------
+			I)The generic test process is applicable for each of the dynamic test levels
+			 Unit testing
+			 Integration & System testing
+			 Acceptance testing
+
+
+			II) Test planning and control
+				The purpose of the test planning process is
+						to transform the test strategy into an operational plan			
+						The inputs on which this process is based are:
+							 Test strategy
+							 Master test plan
+							 Information about how the testing is progressing
+						The activities are:
+							 Verify the mission and define the objectives of the testing
+							 Decide and document how the general test strategy and the project
+							test plan apply to the specific test level: what, how, where, who
+							 Make decisions and initiate corrective actions as appropriate as the
+							testing progresses
+						The output consists of:
+							 Level test plan
+							
+						The planning and control of the test are continuous activities. The initial
+						planning will take place first. Information from monitoring what is going on
+						as the testing progresses may cause controlling actions to be taken.
+							Test plan identifier
+								1. Introduction (scope, risks, and objectives)
+								2. Test item(s) (test object(s))
+								3. Features to be tested
+								4. Features not to be tested
+								5. Approach (targets, techniques, templates)
+								6. Item pass/fail criteria (exit criteria including coverage criteria)
+								7. Suspension criteria and resumption requirements
+								8. Test deliverables (work products)
+								9. Testing tasks (analysis, design, implementation, execution, evaluation,
+								reporting, and closure; all broken down into more detailed activities in
+								an appropriate work break down structure)
+								10. Environmental needs
+								11. Responsibilities
+								12. Staffing and training needs
+								13. Schedule
+								14. Risks and contingencies
+					Metrics for Test Planning and Control
+							Metrics to be defined for the monitoring and control of the test planning and
+							control activities themselves may include:
+								 Number of tasks commenced over time
+								 Task completion percentage over time
+								 Number of tasks completed over time
+								 Time spent on each task over time
+			III) Test development
+				1)Test training
+					 Domain knowledge training
+						The output consists of:
+							 Domain knowledge task completion
+					 Technical knowledge training
+						The output consists of:
+							 Technical knowledge task completion
+					 Test techniques training (for new member)
+						The output consists of:
+							 Test techniques task completion
+					 Automation techniques training (for new member) 		
+						The output consists of:
+							 Automation task completion
+				2)Static testing (reviews)
+					Analysis and review
+								Requirement Levels
+									 Business requirements
+										The organization and top management “speak” money—they express business requirements.
+										Business requirements may be tested, but most often they are not tested explicitly.
+									 User requirements
+										The users speak “support of my work procedures”—they express user requirements.
+										User requirements are tested in the acceptance testing.
+										
+									 System requirements
+										Following a possible product design, where the product is split up in, for
+										example, a software system and a hardware system, we must express the system
+										requirements. The software requirements are for the software developers
+										and testers, and they are tested in the system testing.
+									
+								Requirements can be expressed in many ways. Typical styles are:
+									 Statements
+										The most common style is the statement style. Here each requirement is
+										expressed as a single (or very few) sentences in natural language
+									 Tasks
+										A task is a series of actions to achieve a goal. Task styles may be stories,
+										scenarios, task lists, or use cases. Requirements expressed in these ways are
+										easy to understand, and they are typically used to express user requirements.
+										They are easy to derive high-level test cases and procedures from.
+									 Models
+										A model is a small representation of an existing or planned object. Model
+										styles may be domain models, prototypes, data models, or state machines.
+									 Tables			
+										A table is a compact collection and arrangement of related information.
+										Tables may be used for parameter values, decision rules, or details for models.
+										
+								The activities are:					
+									All gathered requirements would be classified and prioritized according to their importance to business, complexity and frequency of use.
+									All functional areas are to be divided into three priority groups: High, Medium, or Low.
+									Certain priority is assigned for functional area after analyzing the following criteria:
+									Main priorities are
+									•	How many users use a functional area;
+									•	How frequently a functional area is used by users inside one user group 
+									•	How critical from business perspective an area is
+									•	How difficult the functional area implementation is
+									Others are
+										•Which functionality is most important to the project's intended purpose?
+										•Which functionality is most visible to the user?
+										•Which functionality has the largest safety impact?
+										•Which functionality has the largest financial impact on users?
+										•Which aspects of the application are most important to the customer?
+										•Which aspects of the application can be tested early in the development cycle?
+										•Which parts of the code are most complex, and thus most subject to errors?
+										•Which parts of the application were developed in rush or panic mode?
+										•Which aspects of similar/related previous projects caused problems?
+										•Which aspects of similar/related previous projects had large maintenance expenses?
+										•Which parts of the requirements and design are unclear or poorly thought out?
+										•What do the developers think are the highest-risk aspects of the application?
+										•What kinds of problems would cause the worst publicity?
+										•What kinds of problems would cause the most customer service complaints?
+										•What kinds of tests could easily cover multiple functionalities?
+										•Which tests will have the best high-risk-coverage to time-required ratio?
+										• Complex: anything disproportionately large, intricate, or convoluted.
+										• New: anything that has no history in the product.
+										• Changed: anything that has been tampered with or "improved".
+										• Upstream Dependency: anything whose failure will cause cascading failure in the rest of the system.
+										• Downstream Dependency: anything that is especially sensitive to failures in the rest of the system.
+										• Critical: anything whose failure could cause substantial damage.
+										• Precise: anything that must meet its requirements exactly.
+										• Popular: anything that will be used a lot.
+										• Strategic: anything that has special importance to your business, such as a feature that sets you apart from the competition.
+										• Third-party: anything used in the product, but developed outside the project.
+										• Distributed: anything spread out in time or space, yet who elements must work together.
+										• Buggy: anything known to have a lot of problems.
+										• Recent failure: anything with a recent history of failure.
+										
+									Actual coverage of the requirements by test cases and test data will be analyzed during the design and construction phase of the project.
+									The goal is to cover all the requirements by test design specifications.
+
+							
+									Release planning	
+										•	ProductBackLog will be sent to whole team
+										•	Informal reviews
+											This is what we all do all the time, mostly without thinking about it as
+											a review: asking a colleague or a friend to look at something we have produced.	
+											The objectives of informal reviews are very individual, depending on the
+											author’s needs			
+										•	Walk-through review
+											A walk-through is a step-by-step presentation of requirement by the Product Owner at
+											a walk-through meeting. The primary objective is to find defects.
+											The secondary objective is to create a common understanding of the contents
+											of the document under testing
+										 Technical (peer) review
+											A technical review is a peer group discussion activity that focuses on achieving
+											consensus on the technical approach to be taken.
+											Also here the primary objective is to find defects. The secondary objective
+											is to make technical decisions and (one hopes) reach consensus about the
+											approach to the work.
+									Each Sprint	
+										•	SprintBackLog will be sent to whole team
+										•	Informal reviews
+											This is what we all do all the time, mostly without thinking about it as
+											a review: asking a colleague or a friend to look at something we have produced.	
+											The objectives of informal reviews are very individual, depending on the
+											author’s needs			
+										•	Walk-through review
+											A walk-through is a step-by-step presentation of requirement by the Product Owner at
+											a walk-through meeting. The primary objective is to find defects.
+											The secondary objective is to create a common understanding of the contents
+											of the document under testing
+										 Technical (peer) review
+											A technical review is a peer group discussion activity that focuses on achieving
+											consensus on the technical approach to be taken.
+											Also here the primary objective is to find defects. The secondary objective
+											is to make technical decisions and (one hopes) reach consensus about the
+											approach to the work.
+						
+				3)The output consists of:		
+					 Requirement defects
+					 Approved Requirements
+					 On-hold Requirements		
+						
+			IV) Test analysis and design
+				The purpose of the test analysis and design activities is to produce test designs
+						with test conditions and tests cases and the necessary test environment based
+						on the test basis and the test goals and approach outlined in the test plan.
+				
+				1)The inputs on which this process is based are:
+							 Level test plan
+								 Test objectives
+								 Scheduling and staffing for the activities
+								 Definition of test object(s)
+								 Approach—especially test case design techniques to use and
+								structure and contents of the test specification
+								 Completion criteria, not least required coverage
+								 Deliverables
+							 Basis documentation
+				2)The activities are:
+					 Analysis of basis documentation
+						Requirement Levels
+							 Business requirements
+								The organization and top management “speak” money—they express business requirements.
+								Business requirements may be tested, but most often they are not tested explicitly.
+							 User requirements
+								The users speak “support of my work procedures”—they express user requirements.
+								User requirements are tested in the acceptance testing.
+								
+							 System requirements
+								Following a possible product design, where the product is split up in, for
+								example, a software system and a hardware system, we must express the system
+								requirements. The software requirements are for the software developers
+								and testers, and they are tested in the system testing.
+							
+						Requirements can be expressed in many ways. Typical styles are:
+							 Statements
+								The most common style is the statement style. Here each requirement is
+								expressed as a single (or very few) sentences in natural language
+							 Tasks
+								A task is a series of actions to achieve a goal. Task styles may be stories,
+								scenarios, task lists, or use cases. Requirements expressed in these ways are
+								easy to understand, and they are typically used to express user requirements.
+								They are easy to derive high-level test cases and procedures from.
+							 Models
+								A model is a small representation of an existing or planned object. Model
+								styles may be domain models, prototypes, data models, or state machines.
+							 Tables			
+								A table is a compact collection and arrangement of related information.
+								Tables may be used for parameter values, decision rules, or details for models.
+								
+					 Design of high-level test cases and test environment
+						In test design the testing task is broken into a number of test design or test groups					
+						Test groups may also be known as test topics or test areas.
+						In every test group there are many test procedures
+						In every test procedure thee are many testcases
+						For more information of Test design techniques, see CloudTesting2.20
+						example
+							Test group: 2 (2) Handling member information
+								The purpose of this test group is to test that the member information can be
+								created and maintained.
+							Test procedure: 2.1 (10) Creating new member
+							Test procedure: 2.2 (14) Changing personal information
+							Test procedure: 2.3 (11) Changing bonus point information
+							Test procedure: 2.4 (13) Deleting member
+					
+						A test design or test group specification should have the following contents
+							1. Features to be tested (test conditions)
+							2. Approach refinement
+							3. List of high-level test cases
+							4. List of expected test procedures
+							5. Feature pass/fail criteria
+						
+						- In component testing we usually have one test group per component
+						- For integration testing there are usually a few groups per interface
+						- For system and acceptance testing we typically have many test groups
+					
+					 Design of detail-level test cases and test data
+					 Automation test implementation				
+				3)The output consists of:
+					 Test design
+						The result of the test analysis and design should be documented in the test
+						specification
+							 The test designs—also called test groups
+							 The test cases—many test cases per test design
+							 Test procedures—often many-to-many relationship with test cases
+					 Test data			
+					 Test script
+					 Test environment design and specification and actual test environment				
+					 Traceability matrix
+						is the set of References from test specification elements to requirement
+						The purpose of the Requirements Traceability Matrix is to ensure that all requirements defined for a system are tested
+					 Metrics for Analysis and Design
+							 Coverage achieved in the specification (for example, for code
+							structures, requirements, risks, business processes),
+							 Time spent on each task
+							 Number of defects found during analysis and design
+					
+			V) Test implementation and execution
+				The purpose of the test implementation is to organize the test cases in procedures
+						and/or scripts and to perform the physical test in the correct environment.
+						
+				1)The inputs on which this process is based are:
+					 Level test plan
+						 Scheduling and staffing for the activities
+					 Test conditions and test design
+						 Entry criteria for the test execution
+						 Exit criteria, including coverage criteria
+					 Other relevant documents
+						 Specification of test environment
+					 The test object
+						 Definition of the test object(s)
+				2)The activities are:
+					 Organizing test procedures
+						The low-level test cases should now be organized and assembled in test procedures
+						and/or test scripts.
+					 Design and verify the test environment
+						The test environment must be established before the test execution may
+						start. In some cases the test environment is explicitly documented.		
+						
+						The descriptions of the test environment must cover:
+								 Hardware—to run on and/or to interface with
+								 Software—on the test platform and other applications
+								 Peripherals (printers including correct paper, fax, CD reader/burner)
+								 Network—provider agreements, access, hardware, and software
+								 Tools and utilities
+								 Data—actual test data, anonymization, security, and rollback facilities
+								 Other aspects—security, load patterns, timing, and availability
+								 Physical environment (room, furniture, conditions)
+								 Communication (phones, Internet, paper forms, paper, word processor)
+								 Sundry (paper, pencils, coffee, candy, fruit, water)
+								
+					 Execute the tests
+						In structured testing, as we have discussed earlier, in principle all the testers
+						have to do during test execution is to follow the test specification and register
+						all incidents on the way
+						
+						
+					 Record the testing
+						 We need to be able to trust that the specified testing has actually
+						been executed.
+						 We need to be able to collect actual time spent and compare it with
+						the estimates to improve our estimation techniques.
+						 We need to be able to compare the progress with the plan.
+						 We need to be able to repeat the tests exactly as they were executed
+						before for the sake of confirmation testing and regression testing.
+						 It should be possible to make a complete audit of the test.
+						
+						Identifying Failures
+							We need to be very careful when we compare the expected result with the
+							actual result, in order not to miss failures
+						Test Execution Logging
+							
+					 Check the test results
+						Metrics for Implementation and Execution
+							 Number of created test environments over time
+							 Number of created test data over time
+							 Number of created test procedures over time
+							 Number of initiated test procedures over time
+							 Number of passed test procedures over time
+							 Number of failed test procedures over time
+							 Number of passed confirmation tests over time
+							 Number of test procedures run for regression testing over time
+							 Time spent on the various tasks
+					
+				3)The output consists of:
+					 Test specification
+					 Test environment
+					 Test logs
+						The test execution is documented in test logs. When failures occur these
+						should be documented in incident reports.
+					 Incident reports
+					 Tested test object
+							
+			VI) Evaluating exit criteria and reporting
+				1)The inputs on which this process is based are:
+							 Test plan
+							 Measurements from the test development and execution processes
+				2)The activities are:
+					 Comparing actual measurements with estimates and planned values
+						Checking for Completion
+							to ensure that the product has the required quality.
+								 % coverage: Specified coverage has been achieved
+								 Predict defects: Specified number of failures found per test effort has been achieved
+								 No severity and majority defects exist: No known serious faults
+								 Only minor defects exist: The benefits of the system as it is are bigger than known problems
+					 Reporting test results
+					
+					Metrics for Progress and Completion Reporting
+						 TNumber of tasks commenced over time
+						 Task completion percentage over time
+						 Number of task completed over time
+						 Time spent on each task over time
+						
+				3)The output consists of:
+					 Presentation of test progress
+					 Test report	
+					
+			VII) Test closure activities
+				1) activities
+					 Retrospective Meeting
+					 Testware Maintenance
+				2) The output consists of:
+					 Test experience report
+					 Testware
+					
+-----------------------------------------------------------------------------					
+TEST PLAN
+-----------------------------------------------------------------------------
+		1.1	CONTEXT
+		The purpose of the test planning process is
+			to transform the test strategy into an operational plan	
+
+		1.2	TEST STRUCTURE
+		Testing will be executed on the following levels:
+		•	Unit testing
+		•	Integration testing
+		•	Customer Acceptance testing
+		Unit testing is responsibility of Project developers’ team.
+		Customer Acceptance testing is to be done by Customers and is responsibility of real customer people.
+		So Unit and Customer Acceptance levels of testing are out of scope of the document.
+		The document describes testing on Integration level.
+
+		The following test types will be used during Integration testing:
+		•	Functional Testing
+		•	Compatibility Testing
+		•	Regression Testing
+		•	Ad Hoc Testing
+		•	Performance Testing
+		•	Security Testing
+		•	Mobile Testing
+		•	A/B Testing (Production Environment)
+
+		
+		The following test groups are to be prepared and executed during Integration testing: 
+		•	Feature 1
+		•	Feature 2
+		•	Feature Security and Transaction Logging
+		•	Feature Reports
+		•	Feature Request Management
+		
+		2	TEST GROUP SEQUENCING
+		2.1	ORDER OF EXECUTION OF TEST GROUPS AND LEVELS OF TESTING
+		Unit, Integration, and Customer Acceptance testing shall be executed in the following order:
+		1.	Unit testing
+		2.	Integration testing
+		3.	Customer acceptance testing
+		Integration test entry criteria should be fulfilled before Integration Test can commence.
+		If any of the criteria has not been achieved, the Integration Test may commence if Development Project Manager and Customer Project Manager are in full agreement that the risk is manageable and a decision is documented in an appropriate issue log. (e.g. Project_Status_Report.doc and Project_Risk_Log.doc).
+		Integration Test Entry Criteria (Test Readiness) are as follows:
+		•	All developed code must be unit tested. Unit testing will be completed by the development team.
+		•	All Test Cases for Integration testing must be signed off by Development Project Manager and Development Test Manager, reviewed and approved by Customer.
+		•	Build validation procedure (smoke test) shall be specified and signed off by the Development CM and Development Test Lead.
+		•	Test data shall be prepared by Development test team and approved by both Development and Customer analysts and loaded into database.
+		•	All test hardware and environment must be in place, and free for Integration testing use.
+		•	Testers are available and knowledge is transferred from Development analysts and test designers to testers.
+		Integration Test Completion Criteria are as follows:
+		•	All defects found during Integration testing are reviewed and their severities are agreed upon between Development Test Lead and Customer test analysts (and/or subject matter experts).
+		•	All not closed issues are registered in both Development and Customer defects tracking systems and are not show-stoppers for Customer Acceptance testing.
+		•	An Integration testing summary report shall be prepared by Development Test Lead and reviewed by Customer QA Manager (Test Manager) at the Delivery Review meeting. Decision is to be made to accept the code for Customer Acceptance Test at this meeting.  
+		2.2	CONSTRAINTS AND ASSUMPTIONS
+		2.2.1	Test environment specific constraints
+		1.	Stub simulator is to be used during Integration testing in Development in-house environment, so some of defects related to interaction between the Engineer system and real Stub service can be found in Customer-Development shared environment only.
+		2.	External system simulator is to be used during Integration testing in Development in-house environment, so some of defects related to interaction between the Engineer system and real External system can be found in Customer-Development shared environment only.
+		3.	Development has no access rights to simulate failure situations described in Project_System_Failure_Message.doc in Customer-Development shared environment. Thus all test cases related with verification of system failure messages will be executed in Development in-house environment only.
+		4.	External simulator is to be used during Integration testing in Development in-house environment, so some of defects related to interaction between the Engineer system and real External System can be found in Customer-Development shared environment.
+		5.	Development runs performance testing in current release.
+		6.	Development runs Security testing in current release with specific tool (scanner). 
+		2.2.2	Test Data specific constraints
+		As Development Department uses mocked up (fake) test data for some areas for in-house testing and testing in Customer Shared environment, some of data-specific defects (if any) may not be found during Integration testing.		
+		 
+		2.2.3	Assumptions and Risks
+		The scope of project is considered fixed. However, it is possible that it can be enlarged as a result of decision made by business stakeholders. 
+		Project plans and schedule should be adjusted in accordance with such changes, and should be agreed upon between Development project management and business stakeholders.
+
+		2.2.4	Participants
+		The following persons are participants of Integration testing from Development side:
+		•	Test Manager – name;
+		•	Test Leads – name
+		•	Test Designers’ Lead – name;
+		•	Domain Expert Lead – name
+		•	Technical Expert Lead(CM, DBA) – name
+		•	Test Designers:
+		o	name
+		o	name
+		o	name
+		o	name
+		o	name
+		•	Testers:
+		o	name
+		o	name
+		o	name
+		o	name
+		o	name
+		•	Performance Engineer
+		o	name
+		•	Automation Developer
+		o	Name
+		3	PARTITIONING OF STEPS TO FOLLOW
+		3.1.1	Integration Testing Preparation activities
+		3.1.1.1	Requirements review by domain expert lead and test designers
+		The first step of Integration testing preparation is functional and non-functional requirements review by Development test designers.
+		The goal of the activity is to make sure that all test designers have clear understanding of requirements (functional and non-functional) in application areas they are responsible for.
+		The review is complete when all requirements documents have responsible test designers’ signatures in revision history table.
+
+		3.1.1.2	Functional Testing preparation
+		The following activities need to be performed in order to prepare functional testing:
+		•	Knowledge transfer to domain expert/test designers
+		o	Knowledge on business and system requirements shall be transferred from Development analysts to test designers.
+		•	Test Design
+		o	The subject of this phase is creation of Test Cases and Test Data Specifications document, and populating test pages of a Requirements trace document.
+		•	Development internal review of test design
+		o	After ... and ... are complete, Development analysts, domain expert shall conduct an internal review of test documentation.
+		o	The goal is to make sure that test cases and test data specified are correct and do not conflict with requirements.
+		•	Test Data preparation
+		o	Based on Project_Test_Data_Specification.doc, Development Technical Expert , test designers or testers prepare test data to be used during Integration testing phase.
+		o	Before Test Data Preparation activity starts Development shall request test data (or at least examples of test data) from Customer. Customer shall provide Development with sanitized data in time.
+		o	Development shall use as much test data obtained from Customer as possible. If test data obtained is not sufficient to cover all test cases (test conditions), Development shall mock up their own data and notify Customer about risks of test data sufficiency.
+		o	Test Data preparation activity can continue if Customer accepts the risks caused by deficiency of test data provided.
+		•	External review of test design
+		o	After internal review of test design, a cycle of Customer review of test documentation starts.
+		o	Ahead of time Development Test Lead shall send to Customer Test Manager (QA Manager) a test documentation delivery schedule, where all test documents are listed along with estimated delivery date.
+		•	Test Environment preparation
+		o	Both test environments, Development in-house and Customer-Development shared environments shall be prepared and ready for Integration testing by Technical expert and developers.
+		o	Test environments preparation includes installation of hardware and software needed as well as populating test data bases with test data prepared for testing.
+		o	See details in the Project_Integration_Test_Environment.doc and the Project_Test_Data_Specifications.doc documents
+		•	Knowledge transfer to testers
+		o	Knowledge on business and system requirements shall be transferred to testers ahead of time along with testing techniques and other details.
+
+		3.1.1.3	Compatibility testing preparation
+		The following activities need to be performed in order to prepare Compatibility testing:
+		•	End user platforms preparation (part of Integration test environment preparation)
+		o	Multiplatform Test Workstations shall be configured in order to cover all end-user platforms specified in the Section 1.4.1 Supported Platforms of the Project_Developers_Principles.doc… See specifications of multiplatform PCs in the Project_Engineer_Integration_Test_Environment.doc 
+		•	Compatibility test cases
+		o	Test cases and test data that shall be used on different end-user platforms shall be selected from a set of existing functional test cases and test data.
+
+		3.1.1.4	Performance testing preparation
+		The following activities need to be performed in order to prepare Performance testing:
+		•	Knowledge transfer to technical expert/performance engineers
+		o	Knowledge on user profiles and time behavior/resource behavior requirements (Non-functional requirements) shall be transferred from Development analysts to technical expert/performance engineers.
+		•	Test Scenarios Design
+		o	The subject of this phase is creation of Test Cases and Test Data Specifications document, and populating test pages of a Requirements trace document.
+		•	Development internal review of test scenarios design
+		o	After ... and ... are complete, Development analysts, domain expert shall conduct an internal review of test documentation.
+		o	The goal is to make sure that test scenarios and test data specified are correct and do not conflict with non-functional requirements.
+		•	Test Data preparation
+		o	Based on Project_Test_Data_Specification.doc, Development Technical Expert, test designers or testers prepare test data to be used during Integration testing phase.
+		o	Before Test Data Preparation activity starts Development shall request test data (or at least examples of test data) from Customer. Customer shall provide Development with sanitized data in time.
+		o	Development shall use as much test data obtained from Customer as possible. If test data obtained is not sufficient to cover all test cases (test conditions), Development shall mock up their own data and notify Customer about risks of test data sufficiency.
+		o	Test Data preparation activity can continue if Customer accepts the risks caused by deficiency of test data provided.
+		•	External review of test scenarios design
+		o	After internal review of test design, a cycle of Customer review of test documentation starts.
+		o	Ahead of time Development Test Lead shall send to Customer Test Manager (QA Manager) a test documentation delivery schedule, where all test documents are listed along with estimated delivery date.
+		•	Test Environment preparation
+		o	Customer-Development shared environments shall be prepared and ready for Performance testing by Technical expert and developers.
+		o	Test environments preparation includes installation of hardware and software needed as well as populating test data bases with test data prepared for testing.
+		o	See details in the Project_Integration_Test_Environment.doc and the Project_Test_Data_Specifications.doc documents
+		•	Performances test tools preparation
+		o	Development Technical Expert and performance engines select test tools
+		•	Test lab preparation
+		o	Development Technical Expert and performance engines configure test labs with 40 Clusters 
+		•	Performances test scripts preparation
+		o	Performance engines create test scripts from test scenarios
+		o	Performance engines run and debug test scripts in order to ensure the best stable scripts
+		•	Performances test report preparation
+		o	Development Technical Expert and performance engines will prepare Metrics & Measurement templates
+		•	Development internal review of performance test scenario execution demo
+		o	Development analysts, domain expert shall conduct an internal review of test scenario execution demo.
+		o	The goal is to make sure that test scenarios and test data specified are correct in real execution and do not conflict with user profiles and time behavior/resource behavior  requirements
+		•	External review of performance test scenario execution
+		o	After internal review of test scenarios design, a cycle of Customer review of test scenario execution demo.
+		o	Ahead of time Development Test Lead shall send to Customer Test Manager (QA Manager) a test performance demo schedule, where all test execution demo are listed along with estimated demo date.
+
+		3.1.1.6	A/B testing preparation
+		The following activities need to be performed in order to prepare A/B testing:
+		•	Knowledge transfer to domain expert/test designers
+		o	Knowledge on business and system requirements shall be transferred from Development analysts to test designers.
+		•	Test Design
+		o	The subject of this phase is creation of Test Cases and Test Data Specifications document, and populating test pages of a Requirements trace document.
+		•	Development internal review of test design
+		o	After ... and ... are complete, Development analysts, domain expert shall conduct an internal review of test documentation.
+		o	The goal is to make sure that test cases and test data specified are correct and do not conflict with requirements.
+		•	Test Data preparation
+		o	Based on Project_Test_Data_Specification.doc, Development Technical Expert , test designers or testers prepare test data to be used during Integration testing phase.
+		o	Before Test Data Preparation activity starts Development shall request test data (or at least examples of test data) from Customer. Customer shall provide Development with sanitized data in time.
+		o	Development shall use as much test data obtained from Customer as possible. If test data obtained is not sufficient to cover all test cases (test conditions), Development shall mock up their own data and notify Customer about risks of test data sufficiency.
+		o	Test Data preparation activity can continue if Customer accepts the risks caused by deficiency of test data provided.
+		•	External review of test design
+		o	After internal review of test design, a cycle of Customer review of test documentation starts.
+		o	Ahead of time Development Test Lead shall send to Customer Test Manager (QA Manager) a test documentation delivery schedule, where all test documents are listed along with estimated delivery date.
+		•	Test Environment preparation
+		o	Both test environments, Development in-house and Customer-Development shared environments shall be prepared and ready for Integration testing by Technical expert and developers.
+		o	Test environments preparation includes installation of hardware and software needed as well as populating test data bases with test data prepared for testing.
+		o	See details in the Project_Integration_Test_Environment.doc and the Project_Test_Data_Specifications.doc documents
+		•	Knowledge transfer to testers
+		o	Knowledge on business and system requirements shall be transferred to testers ahead of time along with testing techniques and other details.
+			
+
+		3.1.1.5	Security testing preparation
+		The following activities need to be performed in order to prepare Security testing:
+		•	
+		o	
+		•	
+		o	
+
+
+		3.1.1.7	Mobile testing preparation
+		The following activities need to be performed in order to prepare Mobile testing:
+		•	
+		o	
+		•	
+		o	
+
+		3.1.2	Integration Testing Execution and Verification activities
+		Testing on the Integration level shall be executed in Development in-house test environment.
+		In order to remove possible show-stoppers as early as possible, at least one round of Integration testing will be executed in Customer-Development shared test environments.
+		In order to get experiment, A/B testing will be executed in Production environments.
+
+		The following types of testing are to be conducted in Development in-house environment:
+		•	Functional Testing
+		•	Compatibility Testing
+		•	Regression Testing
+		The following types of testing are to be conducted in Customer-Development shared environment:
+		•	Functional Testing
+		•	Compatibility Testing
+		•	Regression Testing
+		•	Performance Testing
+		•	Security Testing
+		The following types of testing are to be conducted in Production environment:
+		•	A/B Testing
+		Test case summary enumeration
+		Please refer to the Project_ Test_Groups.doc for details about test groups and test cases they consist of.
+
+
+
+		3.1.3	Estimated duration, Planned end and start dates
+
+		Input data	Values for calculation
+
+		Testing activities ratio in the whole work volume, %							15% 	(12	- 18)
+		Test management and concurrent actitivites ratio in total project efforts, %	4%  	(2~6)
+		Number of test cases for one UC (min)											1 		(1.5~5)
+		Number of test cases for one UC (average)										3 		(1.5~5)
+		Number of test cases for one UC (max)											5 		(1.5~5)
+		Efforts for TC draft, man-hours													0.84 	(0.54~1.14)
+		Efforts for detailed TC, man-hours												0.98 	(0.33~1.64)
+		Efforts for TC modification, man-hours											0.75 	(0.18~1.31)
+		Smoke testing for one TC, man-hours												1.2 	(0.6~1.8)
+		Average number of runs for one TC on main platform								5 		(2.6--7.7)
+		Documenting one defect, man-hours (average)										0.21 	(0.2 ~ 0.35)
+		Testing productivity, defects/man-hour											0.41 	()
+		Defect density, defects/Ksloc													12 		()
+		Test data preparation at the testing round start, man-hours						0.5 	()
+		Number of testing rounds														30 		(13~60)
+		Test strategy development, man-hours											20 		(5~35)
+		Efforts for testing 1 page of user documentation, man-hours						0.15 	(0.07~0.23)
+		Result analysis activities ratio in total efforts (excluding TM), man-hours		3.1% 	(1.5~4.5)	
+		
+-----------------------------------------------------------------------------
+AUTOMATION ARCHITECTURE
+-----------------------------------------------------------------------------
+	
+		Automation teting technical design specification
+			Objectives:
+				An automation System is a platform developed by integrating various hardware and software resources and various tools 
+				and services based on a qualified set of assumptions.
+				It enables efficient creation of automated test cases and reliable analysis of issues for the system under test.
+				Enhance efficiency by enabling the reuse of components or code
+				Provide a structured development methodology
+				Provide reliable issue detection and efficient root-cause analysis		
+				Ensure an uninterrupted automated testing process with minimum human intervention
+				Reliability: The framework must ensure that the test results are an accurate depiction of system conditions at the time of testing.
+							It also must ensure that automated testing is carried out by efficiently utilizing system resources.
+				Portability: The framework must be easily deployable in any environment and technology stack for regression testing 
+				and certification testing of the product suite.
+				Multiple Application Under Test (AUT) support: This type of support ensures that the same framework can be 
+				reused for testing various applications with minimal changes.		
+		Technical design document
+		1)Specifying (spesɪfaɪ  ) the main components of the system
+			7 components
+				Dashboard
+					Let you monitor daily operations for all testing types
+					Each report contains analytics about the results.
+					Reflects ‘Test Execution Results’ on a real-time basis for each suite
+					View results by period
+					View results by date.
+					Retains ‘Test Execution History’ for all suites.
+				Testcase Management
+					The web interface software that allows the QA to create, manage, update and view their testcases
+				Testdata Management
+					A software that maintains (meɪn'teɪn  ) testdata
+				Data verification
+					A software in which different types of data are checked for accuracy and inconsistencies	 ('ɪnkəns'ɪstənsi  )							
+				WebUI testing
+					Create, Manage, and Run Automated Tests on ANY WEB Application
+					Comes with built-in translators. A translator describes the actions of an element that can be automated and verifications that can be performed
+				System engine
+					Refers to the central part of a system
+					This is a Workflow engine that manages business processes or  manages and monitors the state of activities in workflows.			
+					Workflow engines mainly have three functions:
+						Verification of the current scenarios
+						Translate the test scenario to the script
+						Executing corresponding script
+				WebService testing
+				MobileApp testing
+				
+				
+		2)System design (High-level diagrams describing the overall functionality of the system)
+				Dashboard
+				Testcase Management		
+					provides the interface - the web interface for the QAs. This component
+					allows the display of automated testcases - automated test scenarios.
+					Also, the QA can create, modify the testcases onine from the web interface.
+					This software requires the user to log in with their account details.
+				Testdata Management
+				Data verification		
+				WebUI testing
+				WebService testing
+				MobileApp testing
+				System engine
+					verifies testscenarios, translate the test scenario to the script and executes corresponding (ˌkɒrɪˈspɒndɪŋ) script
+						Class Diagram (daɪəgræm  )
+							This diagram describes the structure of a system engine
+						Class Table
+							The table below describes each of the classes in the engine component of the system.
+							This is a high-level description of each class to provide scope and context for the project.
+						
+		3)Modules (Breaking these main components down into modules that can be implemented)
+			System engine
+				Contains 3 modules that is Testscenarios translation, Settings Module, Connection Module, engine module	
+					Testscenarios translation module		
+						Description:
+							Verifies testscenarios, translate the test scenario to the script and executes corresponding script
+						Responsibilities:
+							 Setting up connection with the Testcase Management module
+							 Verifies testscenarios
+							 translate the test scenario to the script
+							 Retrieving settings from the Settings Module
+							 executes corresponding script in corresponding modules: WebUI testing modules, Data verification modules
+						Communicates With:
+							 Testcase Management module
+							 Dashboard module
+							 WebUI testing module
+							 Data verification
+					Settings Module		
+						This module is responsible for settings in testexecution, test machines.
+					Connection Module
+						The connection module manages the connection between the other components and the system engine module.
+						Also the connection with the Continuous Integration System.
+					
+		4)The user interface design and description
+
+		5)System use cases
+			Use case name: Testing Web Application
+			Scope: System
+			Primary actor: QA
+			Stakeholders and interests: All the QA. An QA wants to create an
+			set of actions on a web application through a browsers and verifying the displayed data in that web application.
+			Preconditions: This primary actor has to be logged on at the Automation System through a the Automation website
+			Post conditions: The test report will be generated including logging
+			Main Success Scenarios:
+				1. Open a Browser
+				2. Navigate to a website
+				3. Perform actions: select, set, click
+				4. Verify contents in listbox, webtext, webtable
+				5. Logout and close webpate
+			Extensions:
+				 3a. If the action is incomplete; the actor will remain in the form and react after waiting for an expected timeout.
+				If this action is still not complete; the actor will leave the remain actions and the testcase will be marked as fail
+				form page
+				
+		6)System Prototypes
+			Testcase Management
+			
+		7)Implementation Specifics (Software packages and languages used)
+			Software Packages
+			Languages
+			
+		8)Requirements (Functional and performance requirements)
+			Functional Specifications
+				Suitability: support to create, manage ANY Webpage
+			Non-functional Requirements
+				Reliability: 
+					Provide reliable issue detection and efficient root-cause analysis with minimum human intervention for the system under test
+						The framework must ensure that the test results are an accurate depiction of system conditions at the time of testing.
+					Improve the utilization of various resources in each cycle to enable maximum returns on effort and also
+						ensure an uninterrupted automated testing process with minimum human intervention
+
+				Portability: The framework must be easily deployable in any environment and technology stack for regression testing and certification testing of the product suite.
+				Multiple Application Under Test (AUT) support: This type of support ensures that the same framework can be reused for testing various applications with minimal changes.		
+					Expand to other kinds of testing: Service, Mobile, Performance
+			
+-----------------------------------------------------------------------------
+RISKS
+-----------------------------------------------------------------------------
+	PROJECT RISKS
+		Project Risks
+		Project risks are related to the project and the successful completion of the project.
+		All the activities in a project are estimated, get allocated resources, and are
+		scheduled. As the project progresses the activities are monitored according to
+		the plan.
+		Risks concerning the project may be originated in:
+			 People assigned to the project (e.g., their availability, adequate skills
+			and knowledge, and personalities)
+			 Time
+			 Money
+			 Development and test environment, including tools
+			 External interfaces
+			 Customer/supplier relationships
+
+				Schedule
+					Any assumption made during coming up with schedule/design is borken.
+						Project workload estimation was prepared based on the documents listed in section 1.1 References. A change in the list of system use cases agreed upon on Project Initiation and Requirements Definition phase may cause changes in Project Management Plan, Project Schedule, and the workload estimation
+					Schedule is based on the use of specific team members, but those team members may become unavailable.Applicable for both Company and cunstomer staff.	
+					Effort is greater than estimated (per line of code, function point, module, etc.).  Product is larger than estimated (in lines of code, function points, or percentage of previous project's size).
+						Correction activities will be performed only for High Priority Production PRs and High and Normal priority Test PRs during the period of Subrelease implementation.
+						Update of the User documentation will not be performed.
+					Hiring takes longer than expected.	
+					Task prerequisites (e.g. training, completion of other projects, acquisition of work permit) cannot be completed on time.
+						All source code, KS documents and content are to be stored on Customer servers and premises and maintained remotely from Company ... location. Accounts and authentication properties for BROKER remote access by off-site team are to be created for all Company BROKER team members.
+						Customer’s permanent BROKER team is to consist of a Project Manager and System Architect. After the project gets into the stable mode, these two responsibilities maybe taken care of by one Customer person. Two more Customer developers will participate in the project until the end of May. If restrictions for foreign nationals accessing test and production environment are not going to be resoled by the time they leave, a part-time Promotion Specialist has to be provided by Customer.
+						Online access to Customer recourses is not permitted for foreign nationals.
+						On-site team has no access to AIDS from Customer offices (during working hours) and living premises (during non-working hours). Off-site team does not have the same on-line access via dedicated line (IPSec / /Metaframe / Telnet / FTP).
+						Issues with obtaining U.S. visas for Company personnel
+						Some products (GIS, DBMS) are not available for use at Company
+						Delays in obtaining visas follow delay in scheduled on-site visits of Company specialists.
+					Schedule is optimistic, "best case" (rather than realistic, "expected case").
+						Continuous staying of on-site representatives for Maintenance Service will  exceed 6 months.
+				Technology
+					Dependency on a technology that is still under development lengthens the schedule.	
+					Customer insists on technical or process decisions (e.g. new technology) that may delay the schedule execution.
+						It is assumed that minimal working prototype will be used to review user interface concepts and verify integration between core system technologies (Oracle, Internet Information Server, Web-browser, reporting tools).
+						Using of P+ document templates can require more time than usually used at Company for comparable documents
+					Customer-supplied components have poor quality, resulting in extra testing, design, and integration work and in extra customer-relationship management.
+						Issues running external components provided by ...
+					Data model or API specification specified by the customer differs from what one that exists in reality. (Company has to deal with)
+						Data received from external systems will conform to agreed specifications and do not require any “cleaning” or correction.
+						External interfaces implementation is not supported by external system owners.
+						Environment-specific system behavior. Errors found in Customer environment are not repeated in Company environment.
+					Customer-mandated support tools and environments are incompatible, have poor performance, or have inadequate functionality, resulting in reduced productivity.
+						All Team size estimations were based on the assumption that on-site and off-site team has Remote Access to ... (Production and Test environments, Release area) from Maintainer offices and hotel. If Remote Access is not available, then size of the on-site support team is to be increased.
+						On-site team has appropriate access to facilities and documents that they need for performing project activities with appropriate resolution of security and import/export compliance issues. 
+						Customer will be not able to run legacy and a new systems simultaneously
+					Use of unfamiliar technology/methodology results in extra training time and in rework.
+						We assume that approach specified in section 1.3.3 will be used for Data Migration.
+					Requirements for interfacing with other systems, other complex systems, or other systems that are not under the team's control result in unforeseen design, implementation, and testing.
+						Independent update of third-party runtime environment and Common Graphics Libraries may cause version conflicts
+						Unavailability of third-party products, documentation and support
+					Requirement to operate under multiple operating systems/Internet browsers takes longer to satisfy than expected.
+						Code modification will have side effects on the other platforms
+					Some areas of application is vaguely specified. Applicable to code (poorly commnted) or to design documents, results in  spending more time to learn, update, support, estimate than expected. Vaguely specified areas of the product are more time-consuming than expected. Applies to legacy design documents.
+						Some areas of application is vaguely specified. Applicable to code (poorly commnted) or to design documents, results in  spending more time to learn, update, support, estimate than expected.
+						Customer (Caterpillar and Zeppelin) will make every effort to provide contact persons for interviews.
+						Requirements elaboration assumes that all necessary information will be gathered during interviews, system demonstrations, document reviews. Digging into DCES source code by Company team may be needed in exceptional cases only.
+						The contact persons for interviews on Customer (Caterpillar and Zeppelin) side are appropriately selected.
+						The description of the existing DCES database (data files) is available for Company before project start
+						Not complete or unambigious description of mathematical algorithms
+						Non-availability of some technical details
+						Legacy system (Pegasus) source codes are not documented well
+					Performance/Availability requirements may not be satisfied with current technology.	
+						Product is implemented in a low-level language (e.g., assembler), and productiv­ity is lower than expected.
+					Development tools/environment/data (customer is responsible for) are not in place/provided by the desired time.	
+						Company has access to DCES test environment - by installing a separate copy of the system with test data in Company.
+						Acceptance environment set up is delayed.
+						Production environment set up is delayed.
+					Because of security restrictions on sample data, design, construction (any phase) may take longer than it was estimated.	
+						The rPIP system will have access to Customer Directory to retrieve limited scope of data required for the rPIP authorization procedure: Name, Organization, and .... 
+						Export compliance and security restrictions prevent or delay the preparation and delivery of testing data to Company. 
+
+	PRODUCT RISKS
+		Product risks are related to the final product. They are the risks of defects
+		remaining in the product when it is delivered.
+		
+		Product risks may be originated in:
+			 Functional and nonfunctional requirements
+			 Missing requirements
+			 Ambiguous requirements
+			 Misunderstood requirements
+			 Requirements on which stakeholders do not agree
+		More than 50% of all defects in products can be traced back to defects in
+		the requirements.
+			 Design
+			 Not traceable to requirement
+			 Incorrect
+			 Incomplete (too superficial)
+			 Coding
+			 Testing
+			 Not traceable
+			 Inadequate
+
+			Requirements
+				Customer adds new or updates existing requirements after they should be freezed.
+					Emerging impacting SRs, if they exceed a Release’s budget, will be postponed to next release(s) or result in changes in project team, schedule or cost.
+					New requirements raised on Implementation.
+					Significant changes in the requirements occur after their approval.
+				Requirements provided by customer are not detailed enougth and/or partially outdated and/or incomplete. Investigation reveals additional complexity and expand the scope of the project. (May be applicabe for both for legacy and new requirements.)
+					The scope of release 1 will be within the list of features identified for Release (please see section 1.3 Project Scope) and corresponding Use Cases defined in High Level Requirements document
+					Non-impacting system changes/corrections will be performed only after CR/SR is analyzed by both Customer and Company engineers and assigned to release.
+					A few business functionality rules aren't described yet
+					Requirements provided for legacy functionality does not completely describe entire legacy functionality.
+				Customer will not accept the software as delivered even though it meets all specifications.	
+	
+-----------------------------------------------------------------------------
+REVIEW PROCESS
+-----------------------------------------------------------------------------
+Reviews (Static Testing) Types
+	 Informal reviews
+			This is what we all do all the time, mostly without thinking about it as
+			a review: asking a colleague or a friend to look at something we have produced.	
+			The objectives of informal reviews are very individual, depending on the
+			author’s needs
+		 Walk-through
+			A walk-through is a step-by-step presentation of a document by the author at
+			a walk-through meeting. The primary objective is to find defects.
+			The secondary objective is to create a common understanding of the contents
+			of the document under testing
+		 Technical (peer) review
+			A technical review is a peer group discussion activity that focuses on achieving
+			consensus on the technical approach to be taken.
+			Also here the primary objective is to find defects. The secondary objective
+			is to make technical decisions and (one hopes) reach consensus about the
+			approach to the work.
+		
+			Activities:
+			
+			The technical review process is also fairly formal.
+			
+			The manager schedules the preparation and the review meeting and presents the material to the reviewers.
+
+			The reviewers are usually expected to examine the material for defects and issues before the review meeting is held.
+			
+			At the review meeting the chair provides an overview of what is going to
+			happen. The document is leafed through page by page and issues are noted
+			and discussed. Conclusions about what should be changed and what should
+			not should be reached before the end of the meeting.
+			
+			The author is present, but in contrast to his or her role at a walk-through,
+			the author should stay silent and listen during a review meeting. Clarifying
+			questions may be asked and answered, but the author should not try to “defend”
+			him- or herself.
+			
+			A report should be written after the review meeting summarizing the
+			findings and the conclusions. In some cases measurements related to the time
+			and defect finding are reported.
+			
+			Benefit:
+			The benefits of technical reviews are even greater than those for informal
+			reviews. Defects are found early and cheaply, information about the quality of
+			the produced objects is gathered, and the participants learn from each other.
+			
+			Why meeting?
+			However, experience shows that about 10–20% more issues will be found during a meeting
+			
+	 Management review
+			Management review is a review type performed on management documents
+			Reports, Plans, Project-related plans
+			The primary objective is to find defects in the documents under static
+			testing. The secondary objective, however, is usually even more important.
+			This objective is to monitor progress according to the current plan, to assess
+			status, and to make necessary decisions about any actions to take accordingly,
+			including changes in resources, time, and/or scope/quality and updating the
+			plan accordingly.
+			
+			 Project-related plans, such as:
+				 Project management plans, including schedules and resources
+				 Quality assurance plans
+				 Configuration management plans
+				 Risk management plans
+				 Contingency plans
+			 Plans pertaining to the product, such as:
+				 Safety plans
+				 Installation plans
+				 Maintenance plans
+				 Backup and recovery plans
+				 Disaster plans
+			 Reports, such as:
+				 Progress reports
+				 Incident reports, including customer complaints
+				 Technical review reports
+				 Inspection reports
+				 Audit reports
+			The primary objective is to find defects in the documents under static
+			testing. The secondary objective, however, is usually even more important.
+			This objective is to monitor progress according to the current plan, to assess
+			status, and to make necessary decisions about any actions to take accordingly,
+			including changes in resources, time, and/or scope/quality and updating the
+			plan accordingly. The scope and the quality are usually expressed in terms of
+			requirements to fulfill.
+			
+	 Inspection
+		Fagan inspections have a number of specific characteristics, which must
+		all be observed before a static testing activity may indeed be called an inspection.
+		The characteristics are:
+			 The process to follow must be the formally defined process
+			 The roles must be the defined inspection roles
+			 Source material (basis documentation) must always be used
+			 The inspectors must look for specific kinds of issues
+			 Metrics must be defined and collected
+			 Process improvement is an integrated part of the process
+			 The moderator and the inspectors must be trained
+		Inspections have two official purposes:
+			 Product improvement
+			 Process improvement	
+	 Audit
+		Audits are performed
+		by one or more external auditors. Auditors must have a special education and
+		certification to perform official audits.
+		
+		The primary objective of an audit is to provide an independent evaluation
+		of an activity’s compliance to applicable process descriptions, contracts, regulations,
+		and/or standards.	
+	
+
+
+5. How much of the development budget should be reserved for static test activities?
+	15% of the development budget should be reserved for all the static testing activities.
+6. How much does the cost of defect correction increase for each phase the defect “survives”?
+	the cost of correction of a defect grows with a factor 10 for each development phase it “survives.”
+	If a defect is introduced in the requirements and found and corrected in
+	the requirements phase, we can say that that costs us 1 unit. If the defect
+	is overlooked and not found until during design, it will cost us 10 units to
+	correct. The cost grows as illustrated, and if the defect is not found before
+	it causes a failure when the product is in use, it might cost us 1,000 units or
+	even more.	
+	
+-----------------------------------------------------------------------------
+DEVOPS - https://aws.amazon.com/devops/what-is-devops/
+-----------------------------------------------------------------------------
+	DevOps is the practice of operations and development engineers participating together in the entire service lifecycle, from design through the development process to production support.
+	It aims at establishing a culture and environment where building, testing, and releasing software can happen rapidly, frequently, and more reliably
+	
+	What do we get by testing this way?
+		Faster response to requirements changes and bug reports. 
+			Because you have automated many regression tests and can quickly replay others, testing is no longer an obstacle to releasing an update. Manual testing is only required for the new or fixed feature. With virtual lab environments, you can begin testing very quickly. So let's fix that back-button bug, run the regression tests overnight, and release in the morning.
+			Stakeholders can experiment and tune their systems. For example, the ice cream vendors need not speculate about whether customers would like to advertise their favorite flavors on a social networking site; they can try the idea and see whether it works.
+		Reduced costs through less waste. 
+			Unit tests and automated system tests make it acceptable to revisit existing code because you can be confident that you will find any accidental disturbances of the functions you already have working. This means that instead of finishing each piece of code one at a time, you can develop a very basic working version of your system at an early stage. If your architecture doesn't work as well as you'd hoped, or if the users don't like it as well as they'd thought, you avoid spending time working on the wrong thing. Either you can adjust the project's direction, or, at worst cancel at an early stage.
+			Fewer "no repro" bugs. The action recording feature of Microsoft Test Manager automatically logs the steps you took in your bug report. Fewer arguments among team members.
+		Happier customers. 
+			By getting regular feedback, you allow your users to try out the system and tune both their process and what they want of the system. The end product is more likely to fit their needs. 
+			When your stakeholders ask for something different, or when they report a bug, you can improve or fix your system quickly.
+	
+	User story test status report
+		https://msdn.microsoft.com/en-us/library/jj159342.aspx
+	
+	Testing in DevOps https://msdn.microsoft.com/en-us/library/jj159342.aspx		
+		Sprint 0
+			At or near the inception of the project, sometimes called Sprint 0
+				Set up the test infrastructure. Build the machinery, the services, the service accounts, the permissions, and other headaches, source control, builds, labs, VM templates. See the Appendix, or, (even better) talk to someone who has done it before.
+				Make sure you know what you're doing. Get the team together and agree on the practices you're going to follow. Start with what everyone knows, and add one practice at a time. If all else fails, make them read this book, and Guckenheimer & Loje as well.
+				Create or import and run tests for existing code. If you are updating existing code, make sure you have the existing manual or automatic tests. If it was created via Visual Studio application lifecycle management processes, it will be easy.
+				Understand what the stakeholders want. Spend a lot of time with the clients and developers. Together with them, write down business goals and values; create slide shows of user scenarios; write down user stories; and draw business activity diagrams, models of business entities and relationships, and diagrams of interactions between the principal actors.
+					Analyze requirements
+						No matter what methodology you follow, it's a fundamental truth that the system tests are the requirements—user stories, product backlog items, use cases, whatever you call them, rendered into executable form. 
+						The requirements might change from day to day. Quite likely, they will change when you ask about some fine detail of a test you are writing. 						
+					Walk-through meeting to review the QA's knowledge of business requirements
+				Understand the architecture. Spend time with the developers. Work out the principal components of the system, and the dependencies on external systems such as credit card authorities. Discuss how each component will be tested in isolation as it is developed. Understanding how the system is built tells you about its vulnerabilities. As a tester, you are looking for the loose connections and the soft bits.
+					Walk-through meeting to review the QA's knowledge of architecture	
+				Draft the plan. The product backlog is the list of user stories, in the order in which they will be implemented. Each item is a requirement for which you will create a test suite. At the start of the project, the backlog items are broad, and the ordering is approximate. They are refined as the project progresses. 
+				Product backlog items (PBIs) are named and described in terms that are meaningful to stakeholders of the project, such as users and owners. They are not described in implementation terms. "As a customer I can order an ice-cream" is good; "A customer can create a record in the order database" is bad.
+				Each item also has a rough estimate of its cost in terms of time and other resources. Remind team members that this should include the time taken to write and run unit tests and system tests. (And while you're there, mention that any guidance documents that might be required should be factored in to the cost as well, and that good technical writers don't come cheap. On the other hand, if user interfaces were always as good as they could be, help texts and their writers would arguably be redundant.)
+
+		Each sprint
+			At or near the beginning of each sprint, a set of requirements is picked from the top of the product backlog. Each item is discussed and clarified, and a collection of development tasks is created in Team Foundation Server. You create test suites for each requirement.				
+				Early in the sprint, when the developers are all heads-down writing code, testers can:
+					Write test cases for system tests. Create test steps. If there are storyboard slide shows, write steps that work through these stories. Writing down the steps in advance is important: it avoids a bias towards what the system actually does.
+							Create a test suite from each requirement. Create test cases to cover a representative sample of cases. In each test case, write the manual test steps or the automated test code to exercise one particular scenario. Parameterize it to allow a variety of inputs.
+							Cover both functional and quality of service(QoS) requirements. QoS requirements include security, performance, and robustness.
+							Include unstated requirements. Many of the QoS requirements are not explicitly discussed. Your job as a tester is to make sure these aspects are covered.
+							Discuss the test cases with the stakeholders. The relationship between requirements and tests is not one-directional. Your need to make precise tests helps to clarify the requirements, and feeds back into them.
+							Explore. Much of the system's behavior was not explicitly specified. Did the client actually state that they didn't want a picture of a whale displayed when the users buy an ice cream? No. Is it desirable behavior? Perhaps not. Perform exploratory testing to discover what the system does.
+							Don't delay testing. Test as soon as the feature is available. Plan to write features in small increments (of no more than a few days) so that the lag between development and testing is short.
+					Automate some of the manual tests from previous sprints. Automate and extend the important tests that you'll want to repeat. These tests are used to make sure features that worked before haven't been broken by recent changes to the code. Add these tests to the daily builds.				
+							Automate important tests gradually. You need to repeat tests for later iterations, later releases, and after bug fixes or updates. By automating tests, you can perform them quickly as part of the daily build. In addition, they're repeatable—that is, they reliably produce the same results each time, unless something changes. 
+				When the developers check in working features:
+					Perform exploratory tests of the new features. Exploratory testing is vital to get a feel for how the product works, and to find unexpected behaviors. From exploratory tests, you will usually decide to write some new test cases.
+					Perform the manual scripted test cases that you planned for the new requirements.
+					Log bugs. (Anyone can log bugs—testers, developers, product owners, and even technical writers.)
+					A bug should initially be considered part of what has to be done for the current iteration. If a bug turns out to need substantial work, discuss it with the team and create a product backlog item to fix it. Then you can put that into the usual process of assigning PBIs to iterations.
+				Towards the end of the sprint:
+					Run important manual tests from previous sprints that have not yet been automated, to make sure those features are still working. 
+					Start automating the most important manual tests from this sprint.
+				At the end of the sprint:
+					System testing is the primary arbiter of "done" for the sprint. The sprint isn't complete until the test cases assigned to that sprint all pass.
+					This applies to each feature, to each cycle in your process, and to the whole project.
+
+		
+
+
+
+
+-----------------------------------------------------------------------------
+HIRING
+-----------------------------------------------------------------------------
+-Manual QA 3h------------------
+
+1)
+
+  Note: 
+•	Please save your results in text format (txt, doc, pdf etc). 
+•	It is very important to pay attention to details. As requirements in this task may contradict each other.
+
+Task 
+Let's imagine situation when development team receives following requirement for implementation: 
+Summary: Implement filter (as a SQL query) which may be applied to a database for filtering bank trades. 
+Input data: GAAP_CODE_FROM and GAAP_CODE_TO values. 
+Output data: List of all trades which were not filtered out. 
+Requirement: When applied, filter: 
+	1. Selects all trades from DB and groups them by COUNTERPARTY_ID and COUNTERPARTY_SOURCE. 
+	2. For each group, if there is at least one trade with SAP_FUNCTIONAL_AREA = 'AR' in the group then skips the whole group (all trades from the group are skipped from further processing). 
+	3. Skips all trades where GAAP_CODE is not in (GAAP_CODE_FROM; GAAP_CODE_TO) range (including borders). 
+	4. Skips all trades where:
+		4.1 PARENT_RATING is in ('A', 'B', 'C') and PARENT_RATING_SOURCE='BANK'; 
+		4.2 and COUNTERPARTY_RATING is in ('A', 'B', 'C'). 
+
+	5. Returns the list of remaining trades (list of trade IDs). 
+		Additional info: Database structure 
+			SELECT t.ID, 
+			t.COUNTERPARTY_ID, 
+			t.COUNTERPARTY_SOURCE, 
+			t.SAP_FUNCTIONAL_AREA, 
+			t.GAAP_CODE, 
+			cp.ID, 
+			cp.COUNTERPARTY_ID, 
+			cp.COUNTERPARTY_SOURCE, 
+			cp.PARENT_ID, 
+			cp.PARENT_SOURCE, 
+			cp.COUNTERPARTY_RATING, 
+			p.ID, 
+			p.PARENT_ID, 
+			p.PARENT_SOURCE, 
+			p.PARENT_RATING, 
+			p.PARENT_RATING_SOURCE 
+			FROM TRADE t 
+			LEFT OUTER JOIN COUNTERPARTY cp 
+			ON t.COUNTERPARTY_ID = cp.COUNTERPARTY_ID 
+			AND t.COUNTERPARTY_SOURCE = cp.COUNTERPARTY_SOURCE 
+			LEFT OUTER JOIN PARENT_RATING p 
+			ON p.PARENT_ID = p.PARENT_ID 
+			AND p.PARENT_SOURCE = p.PARENT_SOURCE; 
+
+	Task 1 
+		As QA engineer, you should prepare acceptance tests for this functionality (use any test format: text, tables, BDD etc). 
+		Additionally you can list any other tests you would perform (functional or non-functional) - in that case please separate them from the acceptance ones. 
+		In case you have any doubts about the task - please make and note an assumption. 
+		Note that you are supposed to test filter as a whole, i.e. there is no sense in testing DB functionality (e.g. if we use sql GROUP - it will group correctly). 
+		This task has higher value for us so proceed to task 2 only when task 1 is completed. 
+	Task 2 (Bonus) 
+		Create SQL query for the requirement from task 1 (implement the filter).
+		
+2) Choose 2 in below questions
+	2.1) Write high level testcases (title and brief description) to test a natural language processing software
+		THAT can analyze the facebook's comments on a subject and make the conclusion about the subject
+	2.2)Write high level testcases (title and brief description) to test autopilot system in airplane 
+	2.3)Write high level testcases (title and brief description) to test google map for function to find the shortest route 
+	2.4)How would you test yahoo stock market chart
+	2.5)Your assignment is to design testcases to test a multithreaded account management system 
+		Given below is a rough idea of the system.
+		Picture: http://stackoverflow.com/questions/29364771/how-to-handle-multithreading-in-simple-cash-deposit-withdraw-program
+
+
+
+--Auto QA 3h-------------
+
+
+1) Create a function that get the middle string from 2 parameter as first-string and last-string
+	s = "aaabbbccc"
+	getstring(s, "aa", ""cc") => abbbc
+2) Write a code to sort an array of numbers and explain the complexity of your algorithm?
+3) Write a code to count the duplicates in a array of strings?
+4) Giving an example of using design pattern in your previous work
+
+Choose one of 5.1, 5.2, 5.3, 5.4
+5.1) How to do automation test for a flash application
+5.2) Idea for a program like google search that enable key word auto completion after a few letters typed. 
+5.3) How to do automation test for mobile game
+5.4) Which testcases can not be automated ?
+
+Choose 6 or 7
+
+6)
+ a)Write a code to verify whether a linked list is circular linked list or not?
+ b)How is Hashmap in Java implemented internally ?
+ 
+7)
+ a)Write code to create a hashmap with “employee class” as the key and "Department class" as the value
+	example: 
+	public class Employee
+	{
+	--your code here----
+	}
+	
+	public class Department
+	{
+	--your code here----
+	}
+	
+	public static void main(String args[]) {
+		--your code here----
+		hashmap.put (employee1, department1)
+		--your code here----
+	}
+	
+ b)Implement the hashcode() and equals() of above Employee Class
+	public class Employee {
+	--your code here----
+	
+	 @Override
+        public boolean equals(Object obj) {
+		--your code here----
+		}
+	@Override
+        public int hashCode() {
+		--your code here----
+		}
+	}
+	
+-Oral interviewing round
+How to test webservice ?
+How to test a chain of service ?
+Giving an example of your integration testing?
+In working with graphical drawing output, how to determine if the drawing is right or not
+How to test web app that is hosted in cloud ?
+How to test complex algorithm/mathematical software ?
+
+	
